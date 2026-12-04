@@ -1,0 +1,307 @@
+/* HARBORVIEW: NIGHT SHIFT. A turn-based arcade defence game.
+ *
+ * Reads story.json (same folder) and runs it: each turn the attacker moves, you pick an action on a raised button,
+ * the game shows what happened and why. Mechanics follow DESIGN.md: SHIELDS, TRUST, THREAT (per stage, breach at 100),
+ * the boss's INTEGRITY, and the boss adapting to a repeated move.
+ * All story text is inserted as text (textContent), never as HTML. Nothing leaves the browser; sound is generated
+ * locally with Web Audio and is off until you turn it on.
+ */
+"use strict";
+(() => {
+  const $ = (s, r) => (r || document).querySelector(s);
+  const body = document.body;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) body.classList.add("reduced");
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("nightshift:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("nightshift:" + k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
+  };
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+
+  // ------------------------------------------------------------------ sound (generated, off by default)
+  let soundOn = store.get("sound", false), actx = null;
+  function beep(kind) {
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = { move: [[660, .04]], pick: [[440, .05], [660, .05]], good: [[523, .07], [659, .07], [784, .12]],
+        ok: [[523, .08], [523, .08]], bad: [[220, .12], [165, .2]], breach: [[110, .25], [90, .3]], boss: [[98, .15], [104, .15], [98, .3]],
+        win: [[523, .1], [659, .1], [784, .1], [1047, .3]] }[kind] || [[440, .05]];
+      let t = actx.currentTime;
+      for (const [f, d] of notes) {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = "square"; o.frequency.value = f; g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d); t += d;
+      }
+    } catch (e) { /* no audio: carry on */ }
+  }
+
+  // ------------------------------------------------------------------ effects
+  function flash(cls, ms) { if (reduced) return; body.classList.add(cls); setTimeout(() => body.classList.remove(cls), ms || 450); }
+  function attackFx(on) {
+    const vp = $(".viewport"), pk = $(".packets");
+    vp.classList.toggle("attacking", on); pk.replaceChildren();
+    if (on && !reduced) for (let i = 0; i < 4; i++) { const p = el("span", "packet"); p.dataset.n = i; pk.append(p); }
+  }
+
+  // ------------------------------------------------------------------ typewriter
+  let typing = null;
+  function typeInto(node, text, done) {
+    if (typing) { clearInterval(typing.id); typing = null; }
+    if (reduced || !text) { node.textContent = text || ""; if (done) done(); return; }
+    let i = 0; node.textContent = "";
+    typing = { finish() { clearInterval(this.id); typing = null; node.textContent = text; if (done) done(); } };
+    typing.id = setInterval(() => { i += 2; node.textContent = text.slice(0, i); if (i >= text.length) typing.finish(); }, 18);
+  }
+
+  // ------------------------------------------------------------------ buttons (raised, lit) + keyboard
+  let buttons = [], lit = 0;
+  function setButtons(container, specs) {
+    container.replaceChildren();
+    buttons = specs.map((s, i) => {
+      const b = el("button", "btn-raised" + (s.small ? " small" : "") + (s.cls ? " " + s.cls : ""));
+      b.type = "button"; b.dataset.key = s.key || String(i + 1);
+      b.append(el("span", "key", s.keyLabel || s.key || String(i + 1)), el("span", "label", s.label));
+      b.addEventListener("click", () => press(i));
+      b.addEventListener("mouseenter", () => light(i));
+      container.append(b);
+      b._act = s.act;
+      return b;
+    });
+    light(0);
+  }
+  function light(i) { if (!buttons.length) return; lit = clamp(i, 0, buttons.length - 1); buttons.forEach((b, n) => b.classList.toggle("lit", n === lit)); }
+  function press(i) {
+    const b = buttons[i]; if (!b || b.disabled) return;
+    if (typing) { typing.finish(); return; }
+    b.classList.add("pressed"); beep("pick");
+    setTimeout(() => { b.classList.remove("pressed"); if (b._act) b._act(); }, reduced ? 0 : 120);
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (typing && (e.key === "Enter" || e.key === " ")) { typing.finish(); e.preventDefault(); return; }
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { light(lit + 1); beep("move"); e.preventDefault(); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { light(lit - 1); beep("move"); e.preventDefault(); }
+    else if (e.key === "Enter" || e.key === " ") { press(lit); e.preventDefault(); }
+    else if (/^[1-4]$/.test(e.key)) { const i = buttons.findIndex(b => b.dataset.key === e.key); if (i >= 0) { light(i); press(i); } }
+    else if (e.key === "s" || e.key === "S") toggleSound();
+  });
+  function toggleSound() {
+    soundOn = !soundOn; store.set("sound", soundOn); beep("pick");
+    const b = buttons.find(x => x.dataset.key === "S"); if (b) b.querySelector(".label").textContent = "SOUND: " + (soundOn ? "ON" : "OFF");
+  }
+
+  // ------------------------------------------------------------------ screens
+  function only(...ids) {
+    for (const id of ["title-screen", "hud", "stage", "ending-screen"]) $("#" + id).hidden = !ids.includes(id);
+  }
+  function hud() {
+    const set = (name, v) => {
+      const m = $(`.meter[data-meter=${name}]`); if (!m) return;
+      m.querySelector(".meter-fill").style.width = clamp(v, 0, 100) + "%";
+      m.querySelector(".meter-value").textContent = String(Math.round(clamp(v, 0, 100)));
+      m.classList.toggle("low", name === "threat" ? v >= 70 : v <= 30);
+    };
+    set("shields", S.shields); set("trust", S.trust); set("threat", S.threat);
+    const bb = $(".boss-bar"); bb.hidden = !S.inBoss;
+    if (S.inBoss) {
+      bb.querySelector(".boss-name").textContent = STORY.boss.name;
+      bb.querySelector(".meter-fill").style.width = clamp(S.boss, 0, 100) + "%";
+      bb.querySelector(".boss-phase").textContent = phase().name || "";
+    }
+  }
+
+  let STORY = null, S = null;
+  function fresh() { return { shields: STORY.start.shields, trust: STORY.start.trust, threat: 0, boss: 100, stage: 0, phase: 0, turn: null,
+    inBoss: false, lastTag: null, best: 0, ok: 0, bad: 0, breaches: 0, checkpoint: null }; }
+  const stage = () => STORY.stages[S.stage];
+  const phase = () => STORY.boss.phases[S.phase];
+  const block = () => S.inBoss ? phase() : stage();
+
+  function title() {
+    body.classList.remove("glitch");
+    only("title-screen");
+    setButtons($("#title-actions"), [
+      { key: "1", keyLabel: "ENTER", label: "PRESS START", act: start },
+      { key: "2", label: "HOW TO PLAY", act: howto },
+      { key: "S", label: "SOUND: " + (soundOn ? "ON" : "OFF"), small: true, act: toggleSound },
+    ]);
+  }
+  function howto() {
+    only("stage"); attackFx(false); $(".viewport").dataset.attacker = "phisher";
+    showOutcome(null);
+    say("HOW TO PLAY", (STORY.howto || []).join(" "));
+    setButtons($("#actions"), [{ key: "1", keyLabel: "ENTER", label: "BACK TO TITLE", act: title }]);
+  }
+  function start() { S = fresh(); beginStage(); }
+
+  // a sequence of narration lines, one per Enter, then `then`
+  function lines(speaker, list, then, label) {
+    let i = 0;
+    const next = () => {
+      if (i >= list.length) { then(); return; }
+      say(speaker, list[i++]);
+      setButtons($("#actions"), [{ key: "1", keyLabel: "ENTER", label: i >= list.length ? (label || "READY") : "NEXT", act: next }]);
+    };
+    showOutcome(null); next();
+  }
+  function say(speaker, text, seen) {
+    $(".dialogue .speaker").textContent = speaker;
+    const s = $(".dialogue .seen"); s.hidden = !seen; s.textContent = seen || "";
+    typeInto($(".dialogue .line"), text);
+  }
+  function setScene(attacker, label) {
+    only("hud", "stage");
+    $(".viewport").dataset.attacker = attacker;
+    $(".sprite.attacker").src = `art/${attacker}.svg`;
+    $(".sprite.attacker").alt = attacker === "boss" ? STORY.boss.name : "The attacker";
+    $(".stage-label").textContent = label;
+    hud();
+  }
+
+  function beginStage() {
+    S.inBoss = false; S.threat = 0; S.lastTag = null;
+    const st = stage();
+    S.checkpoint = { shields: S.shields, trust: S.trust, best: S.best, ok: S.ok, bad: S.bad, breaches: S.breaches, stage: S.stage };
+    setScene(st.attacker, `${st.name} · ${st.title}`);
+    attackFx(false);
+    lines("SYSTEM", st.intro || [], () => playTurn(st.turns[0].id), "FIGHT");
+  }
+  function beginBoss() {
+    S.inBoss = true; S.phase = 0; S.boss = 100; S.threat = 0; S.lastTag = null;
+    S.checkpoint = { shields: S.shields, trust: S.trust, best: S.best, ok: S.ok, bad: S.bad, breaches: S.breaches, boss: true };
+    setScene("boss", "FINAL STAGE · " + STORY.boss.name);
+    body.classList.add("glitch"); beep("boss");
+    lines(STORY.boss.name, STORY.boss.intro || [], beginPhase, "FIGHT");
+  }
+  function beginPhase() {
+    const ph = phase(); hud();
+    lines("SYSTEM", ph.intro || [ph.name], () => playTurn(ph.turns[0].id), "FIGHT");
+  }
+
+  function turnById(id) { return block().turns.find(t => t.id === id); }
+  function playTurn(id) {
+    const t = turnById(id); S.turn = t;
+    // the attacker moves first
+    S.threat = clamp(S.threat + (t.push || 0), 0, 100);
+    attackFx(true); hud();
+    if (S.inBoss) { flash("glitch", 600); }
+    showOutcome(null);
+    const speaker = S.inBoss ? STORY.boss.name : "INCOMING";
+    say(speaker, t.event, t.seen);
+    offerChoices(t);
+  }
+  function offerChoices(t) {
+    setButtons($("#actions"), t.choices.map((c, i) => ({ key: String(i + 1), label: c.label, act: () => choose(t, c) })));
+  }
+  function breach(then) {
+    S.shields = clamp(S.shields - 25, 0, 100); S.threat = 60; S.breaches += 1; hud();
+    beep("breach"); flash("shake", 500); flash("flash-bad", 500);
+    showOutcome({ cls: "bad", title: "BREACH!", text: "The attack got through. Shields take a hit.", why: "When the threat bar fills up, the attacker breaks in. Bring it down with good calls.",
+      cont: then });
+  }
+  function choose(t, c) {
+    const e = Object.assign({ threat: 0, shields: 0, trust: 0, boss: 0 }, c.effect || {});
+    let taunt = "";
+    if (S.inBoss && c.tag && c.tag === S.lastTag) {
+      for (const k of Object.keys(e)) e[k] = e[k] < 0 ? Math.ceil(e[k] / 2) : Math.floor(e[k] / 2);
+      taunt = "Predictable.";
+    }
+    S.lastTag = c.tag || null;
+    S.threat = clamp(S.threat + e.threat, 0, 100);
+    S.shields = clamp(S.shields + e.shields, 0, 100);
+    S.trust = clamp(S.trust + e.trust, 0, 100);
+    if (S.inBoss) S.boss = clamp(S.boss + e.boss, 0, 100);
+    S[c.quality === "best" ? "best" : c.quality === "ok" ? "ok" : "bad"] += 1;
+    attackFx(false); hud();
+    const q = c.quality === "best" ? "good" : c.quality === "ok" ? "ok" : "bad";
+    beep(q); flash(q === "bad" ? "flash-bad" : "flash-good"); if (q === "bad") flash("shake", 400);
+    const next = () => {
+      if (S.threat >= 100) return breach(() => afterChecks(t, c));
+      afterChecks(t, c);
+    };
+    showOutcome({ cls: q, title: q === "good" ? "GOOD CALL" : q === "ok" ? "IT'LL DO" : "OUCH",
+      text: (taunt ? STORY.boss.name + ": " + taunt + " " : "") + (c.result || ""), why: c.why ? "WHY: " + c.why : "", cont: next });
+  }
+  function afterChecks(t, c) {
+    if (S.shields <= 0) return lose("shields");
+    if (S.trust <= 0) return lose("trust");
+    if (S.inBoss && S.boss <= 0) return bossDown();
+    advance(t, c);
+  }
+  function advance(t, c) {
+    const list = block().turns;
+    let nextId = c.next;
+    if (!nextId) { const i = list.indexOf(t); nextId = i >= 0 && i + 1 < list.length ? list[i + 1].id : null; }
+    if (nextId) return playTurn(nextId);
+    // block finished
+    if (S.inBoss) {
+      if (S.phase + 1 < STORY.boss.phases.length) {
+        S.phase += 1;
+        const taunts = STORY.boss.taunts || [];
+        return lines(STORY.boss.name, taunts.length ? [taunts[S.phase % taunts.length]] : [], beginPhase, "NEXT PHASE");
+      }
+      // every phase played but integrity left: it slips away, and the shift is lost
+      return lines(STORY.boss.name, ["You slowed me down. You did not stop me."], () => ending("escaped"), "...");
+    }
+    const st = stage();
+    lines("SYSTEM", (st.outro || []).concat(st.lesson ? ["LESSON: " + st.lesson] : []), () => {
+      if (S.stage + 1 < STORY.stages.length) { S.stage += 1; beginStage(); } else beginBoss();
+    }, "NEXT STAGE");
+  }
+  function bossDown() {
+    body.classList.remove("glitch"); attackFx(false); beep("win");
+    lines(STORY.boss.name, STORY.boss.defeat || [], () => ending("win"), "DAWN");
+  }
+  function lose(why) {
+    attackFx(false); body.classList.remove("glitch");
+    ending(why === "trust" ? "lose_trust" : "lose_shields");
+  }
+
+  function showOutcome(o) {
+    const box = $(".outcome");
+    box.hidden = !o; box.className = "outcome" + (o ? " " + o.cls : "");
+    if (!o) return;
+    $(".actions#actions").replaceChildren();
+    box.querySelector(".outcome-title").textContent = o.title;
+    box.querySelector(".outcome-text").textContent = o.text;
+    box.querySelector(".why").textContent = o.why || "";
+    setButtons($("#outcome-actions"), [{ key: "1", keyLabel: "ENTER", label: "CONTINUE", cls: "continue", act: () => { box.hidden = true; o.cont(); } }]);
+  }
+
+  function ending(kind) {
+    only("ending-screen");
+    const scr = $("#ending-screen");
+    scr.className = "overlay " + (kind === "win" ? "win" : "lose");
+    scr.querySelector(".ending-title").textContent = kind === "win" ? "SHIFT SURVIVED" : kind === "lose_trust" ? "RELIEVED OF DUTY"
+      : kind === "escaped" ? "IT GOT AWAY" : "THE NETWORK FALLS";
+    const txt = scr.querySelector(".ending-text"); txt.replaceChildren();
+    const endLines = kind === "escaped"
+      ? ["NULL SOVEREIGN is still inside when the sun comes up.", "It learned from every move you repeated. Mix up your defences, and finish it before it finishes the night."]
+      : (STORY.endings || {})[kind] || [];
+    for (const l of endLines) txt.append(el("p", "", l));
+    if (kind === "win") {
+      txt.append(el("p", "dim", "WHAT YOU LEARNED:"));
+      for (const st of STORY.stages) if (st.lesson) txt.append(el("p", "lesson", "· " + st.lesson));
+    }
+    const dl = scr.querySelector(".stats"); dl.replaceChildren();
+    for (const [k, v] of [["BEST CALLS", S.best], ["OKAY CALLS", S.ok], ["MISTAKES", S.bad], ["BREACHES", S.breaches], ["SHIELDS LEFT", S.shields], ["TRUST LEFT", S.trust]])
+      dl.append(el("dt", "", k), el("dd", "", String(v)));
+    const specs = [];
+    if (kind !== "win" && S.checkpoint) specs.push({ key: "1", keyLabel: "ENTER", label: S.checkpoint.boss ? "RETRY THE BOSS" : "RETRY THIS STAGE", act: retry });
+    specs.push({ key: String(specs.length + 1), keyLabel: specs.length ? String(specs.length + 1) : "ENTER", label: kind === "win" ? "PLAY AGAIN" : "START OVER", act: start });
+    specs.push({ key: String(specs.length + 1), label: "TITLE SCREEN", act: title });
+    setButtons($("#ending-actions"), specs);
+    store.set("best", Math.max(store.get("best", 0), kind === "win" ? S.best : 0));
+  }
+  function retry() {
+    const c = S.checkpoint;
+    Object.assign(S, { shields: Math.max(c.shields, 50), trust: Math.max(c.trust, 50), best: c.best, ok: c.ok, bad: c.bad, breaches: c.breaches });
+    if (c.boss) beginBoss(); else { S.stage = c.stage; beginStage(); }
+  }
+
+  fetch("story.json", { credentials: "omit" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(s => { STORY = s; title(); })
+    .catch(e => { only("title-screen"); $(".tagline").textContent = "Couldn't load the story (" + e.message + "). Open this page from a web server."; });
+})();

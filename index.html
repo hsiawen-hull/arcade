@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Harborview: Night Shift</title>
+<link rel="stylesheet" href="arcade.css">
+<link rel="icon" href="data:,">
+</head>
+<body class="arcade">
+<div id="crt">
+
+  <section id="title-screen" class="overlay" hidden>
+    <img class="logo" src="art/logo.svg" alt="Harborview: Night Shift">
+    <p class="tagline">THE ATTACKS ARE LIVE. YOU ARE THE NIGHT SHIFT.</p>
+    <div class="actions" id="title-actions"></div>
+    <p class="credit">A FICTIONAL ORGANISATION · EVERYTHING HERE IS INVENTED</p>
+  </section>
+
+  <header id="hud" hidden>
+    <div class="stage-label"></div>
+    <div class="meter" data-meter="shields"><span class="meter-label">SHIELDS</span><span class="meter-bar"><span class="meter-fill"></span></span><span class="meter-value"></span></div>
+    <div class="meter" data-meter="trust"><span class="meter-label">TRUST</span><span class="meter-bar"><span class="meter-fill"></span></span><span class="meter-value"></span></div>
+    <div class="meter" data-meter="threat"><span class="meter-label">THREAT</span><span class="meter-bar"><span class="meter-fill"></span></span><span class="meter-value"></span></div>
+    <div class="boss-bar" hidden><span class="boss-name"></span><span class="meter-bar"><span class="meter-fill"></span></span><span class="boss-phase"></span></div>
+  </header>
+
+  <main id="stage" hidden>
+    <div class="viewport">
+      <img class="sprite defender" src="art/defender.svg" alt="You, the defender">
+      <div class="packets"></div>
+      <img class="sprite attacker" src="art/phisher.svg" alt="The attacker">
+    </div>
+    <div class="dialogue" aria-live="polite">
+      <div class="speaker"></div>
+      <div class="line"></div>
+      <div class="seen" hidden></div>
+    </div>
+    <div class="actions" id="actions"></div>
+    <div class="outcome" hidden>
+      <div class="outcome-title"></div>
+      <div class="outcome-text"></div>
+      <div class="why"></div>
+      <div class="actions" id="outcome-actions"></div>
+    </div>
+  </main>
+
+  <section id="ending-screen" class="overlay" hidden>
+    <h1 class="ending-title"></h1>
+    <div class="ending-text"></div>
+    <dl class="stats"></dl>
+    <div class="actions" id="ending-actions"></div>
+  </section>
+
+</div>
+<noscript><p class="nojs">This game needs JavaScript.</p></noscript>
+<script src="arcade.js"></script>
+</body>
+</html>

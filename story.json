@@ -1,0 +1,2114 @@
+{
+  "title": "HARBORVIEW: NIGHT SHIFT",
+  "start": {
+    "shields": 100,
+    "trust": 100
+  },
+  "howto": [
+    "You are the night-shift defender at Harborview Institute.",
+    "Each turn an attacker moves. Pick one action with keys 1-4 or a tap.",
+    "SHIELDS: how intact the systems are. Hit 0 and the network falls.",
+    "TRUST: how much people trust you. Over-blocking and panic cost trust. Hit 0 and you're off the shift.",
+    "THREAT: how far the current attack has got. At 100 it breaks through and SHIELDS take a hit.",
+    "Check before you act. Not everything that looks scary is an attack.",
+    "The boss learns. Use the same kind of move twice in a row and it works half as well."
+  ],
+  "stages": [
+    {
+      "id": "s1",
+      "name": "STAGE 1",
+      "title": "THE BAIT",
+      "attacker": "phisher",
+      "intro": [
+        "23:04. HARBORVIEW INSTITUTE. NIGHT SHIFT.",
+        "The mail queue hums. Most of it is normal.",
+        "Then the same 'shared file' lands in forty inboxes at once."
+      ],
+      "turns": [
+        {
+          "id": "s1t1",
+          "push": 15,
+          "event": "A wave of emails says 'Priya shared a file with you'. The link goes to a sign-in page on harborview-docs.example, not Harborview's real address.",
+          "seen": "MAIL x41 | 'Shared: Q3 timetable' | link -> harborview-docs.example",
+          "choices": [
+            {
+              "label": "CHECK THE LINK AND SENDER",
+              "quality": "best",
+              "tag": "investigate",
+              "effect": {
+                "threat": -25,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The sender is faked and the link opens a copy of the sign-in page. Now you know what you're fighting.",
+              "why": "A minute of checking tells you if it's real before you act. The address looked like Harborview's but wasn't."
+            },
+            {
+              "label": "PURGE ALL OF TODAY'S MAIL",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -10,
+                "shields": 0,
+                "trust": -11,
+                "boss": 0
+              },
+              "result": "Hundreds of real messages vanish, the payroll notice with them. The phones start ringing.",
+              "why": "Deleting everything hurts the organisation more than the attacker. Remove the bad messages, not the whole day."
+            },
+            {
+              "label": "IGNORE IT. SPAM HAPPENS.",
+              "quality": "bad",
+              "tag": "ignore",
+              "effect": {
+                "threat": 12,
+                "shields": -4,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The emails sit there. Two people have already clicked.",
+              "why": "A lure that copies a colleague's name is not ordinary spam. Check before you shrug."
+            }
+          ]
+        },
+        {
+          "id": "s1t2",
+          "push": 18,
+          "event": "It's confirmed fake. Copies are still sitting in 41 inboxes, waiting for a click.",
+          "seen": "MAIL SEARCH: sender + link match 41 messages",
+          "choices": [
+            {
+              "label": "PULL THE MATCHING EMAILS",
+              "quality": "best",
+              "tag": "contain",
+              "effect": {
+                "threat": -28,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "Every copy with that sender and link is gone. Inboxes are clean in a minute.",
+              "why": "Search for what makes the bad email unique, like sender, subject and link, and remove exactly those."
+            },
+            {
+              "label": "EMAIL EVERYONE A WARNING",
+              "quality": "ok",
+              "tag": "communicate",
+              "effect": {
+                "threat": -15,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "Most people see the warning. The bait is still one click away for anyone who doesn't.",
+              "why": "Warnings help, but removing the bait helps more. Remove first, then warn."
+            },
+            {
+              "label": "BLOCK EVERY LINK IN ALL MAIL",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -8,
+                "shields": 0,
+                "trust": -10,
+                "boss": 0
+              },
+              "result": "Every link in every email breaks, even the timetable and the library. The help desk lights up.",
+              "why": "A blanket block stops real work. Block the one bad link, not all of them."
+            }
+          ]
+        },
+        {
+          "id": "s1t3",
+          "push": 18,
+          "event": "The sign-in log shows Marcus from the library typed his password into the fake page ten minutes ago.",
+          "seen": "SIGN-IN OK | marcus | new location | 23:19",
+          "choices": [
+            {
+              "label": "RESET + END HIS SESSIONS",
+              "quality": "best",
+              "tag": "reset",
+              "effect": {
+                "threat": -30,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "New password, every signed-in session ended. The stolen password is now useless.",
+              "why": "A new password alone doesn't kick out someone already signed in. Ending sessions does.",
+              "next": "s1t5"
+            },
+            {
+              "label": "RESET THE PASSWORD ONLY",
+              "quality": "ok",
+              "tag": "reset",
+              "effect": {
+                "threat": -14,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The password is changed, but the attacker's session is still open.",
+              "why": "Half a fix. Always end the sessions too, or the attacker stays signed in."
+            },
+            {
+              "label": "LOCK EVERY ACCOUNT",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -10,
+                "shields": 0,
+                "trust": -14,
+                "boss": 0
+              },
+              "result": "Everyone on shift is locked out, the attacker included. Nobody can work until morning.",
+              "why": "One account was stolen, so act on one account. Locking everyone punishes the whole organisation.",
+              "next": "s1t5"
+            },
+            {
+              "label": "WAIT AND WATCH HIS ACCOUNT",
+              "quality": "bad",
+              "tag": "monitor",
+              "effect": {
+                "threat": 14,
+                "shields": -5,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "You watch. So does the attacker, from inside Marcus's mailbox.",
+              "why": "Watching is fine when you're unsure. Here you already know the password was stolen, so act."
+            }
+          ]
+        },
+        {
+          "id": "s1t4",
+          "push": 20,
+          "event": "Marcus's account just made a hidden inbox rule that forwards his mail to an outside address.",
+          "seen": "MAILBOX RULE NEW | marcus | forward all -> drop@mailbox.example",
+          "choices": [
+            {
+              "label": "REMOVE RULE, END SESSIONS",
+              "quality": "best",
+              "tag": "contain",
+              "effect": {
+                "threat": -28,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The rule is gone and the attacker's session is closed. Nothing more leaves his mailbox.",
+              "why": "Attackers add forwarding rules so they keep reading mail after a reset. Always check for them."
+            },
+            {
+              "label": "DISABLE MARCUS'S ACCOUNT",
+              "quality": "ok",
+              "tag": "contain",
+              "effect": {
+                "threat": -18,
+                "shields": 0,
+                "trust": -3,
+                "boss": 0
+              },
+              "result": "The leak stops, but Marcus can't work until someone re-enables him tomorrow.",
+              "why": "It works, but it's a bigger hammer than needed. Removing the rule and sessions fixes it without the downtime."
+            },
+            {
+              "label": "DELETE HIS WHOLE MAILBOX",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -10,
+                "shields": -5,
+                "trust": -10,
+                "boss": 0
+              },
+              "result": "The rule is gone, along with nine years of Marcus's email and the evidence.",
+              "why": "Destroying data is never the fix. Remove what the attacker added and keep the rest."
+            }
+          ]
+        },
+        {
+          "id": "s1t5",
+          "push": 6,
+          "event": "A burst of sign-ins hits a dozen accounts at once, all from addresses owned by Microsoft.",
+          "seen": "SIGN-IN x12 | app: Exchange Online | source: Microsoft datacentre",
+          "choices": [
+            {
+              "label": "CHECK WHICH APP IT IS",
+              "quality": "best",
+              "tag": "investigate",
+              "effect": {
+                "threat": -8,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "It's the mail service syncing mailboxes for those users after your cleanup. Routine.",
+              "why": "Microsoft's own servers sign in on a user's behalf all the time. Check the app and who owns the address before you call it an attack."
+            },
+            {
+              "label": "BLOCK THOSE ADDRESSES",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": 0,
+                "shields": 0,
+                "trust": -14,
+                "boss": 0
+              },
+              "result": "Mail stops syncing for half the building. The help desk queue explodes.",
+              "why": "Those addresses are the mail service itself. Blocking the platform you run on breaks your own email."
+            },
+            {
+              "label": "RESET ALL TWELVE PASSWORDS",
+              "quality": "bad",
+              "tag": "reset",
+              "effect": {
+                "threat": 0,
+                "shields": 0,
+                "trust": -9,
+                "boss": 0
+              },
+              "result": "Twelve confused people are locked out for no reason.",
+              "why": "A reset is for a stolen account. Nothing here was stolen, so it only causes disruption."
+            }
+          ]
+        },
+        {
+          "id": "s1t6",
+          "push": 20,
+          "event": "The phisher adapts: a new wave from a new sender, this time an 'unpaid invoice' linking to pay-harborview.example.",
+          "seen": "MAIL x63 | 'Invoice overdue' | link -> pay-harborview.example",
+          "choices": [
+            {
+              "label": "BLOCK NEW SENDER + LINK",
+              "quality": "best",
+              "tag": "block",
+              "effect": {
+                "threat": -28,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The new wave is pulled and blocked. The phisher's second try goes nowhere.",
+              "why": "Attackers change tactics when the first try fails. Expect it, and block each new version precisely."
+            },
+            {
+              "label": "ESCALATE TO THE ON-CALL LEAD",
+              "quality": "ok",
+              "tag": "escalate",
+              "effect": {
+                "threat": -15,
+                "shields": -2,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The lead agrees it's the same campaign and helps, but a few minutes slip by.",
+              "why": "Escalating is never wrong, but simple, known steps like this you can take yourself first."
+            },
+            {
+              "label": "IT'S OVER. LOG OFF.",
+              "quality": "bad",
+              "tag": "ignore",
+              "effect": {
+                "threat": 15,
+                "shields": -5,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The second wave sits in inboxes all night.",
+              "why": "One win doesn't end a campaign. An adaptive attacker will try again, so keep watching."
+            }
+          ]
+        },
+        {
+          "id": "s1t7",
+          "push": 12,
+          "event": "The wave dries up. Two people say they clicked the first email but aren't sure if they typed anything.",
+          "seen": "REPORT x2 | 'I clicked, sorry!'",
+          "choices": [
+            {
+              "label": "CHECK THEIR SIGN-INS",
+              "quality": "best",
+              "tag": "investigate",
+              "effect": {
+                "threat": -25,
+                "shields": 0,
+                "trust": 2,
+                "boss": 0
+              },
+              "result": "Neither typed a password. You thank them and tell them what to look for next time.",
+              "why": "Clicking isn't the same as being compromised. Check the logs, then reassure and teach."
+            },
+            {
+              "label": "RESET BOTH TO BE SAFE",
+              "quality": "ok",
+              "tag": "reset",
+              "effect": {
+                "threat": -18,
+                "shields": 0,
+                "trust": -2,
+                "boss": 0
+              },
+              "result": "Safe enough, but two people lose an hour for nothing.",
+              "why": "Not harmful, but checking first would have told you no reset was needed."
+            },
+            {
+              "label": "REPORT THEM FOR CLICKING",
+              "quality": "bad",
+              "tag": "communicate",
+              "effect": {
+                "threat": 0,
+                "shields": 0,
+                "trust": -11,
+                "boss": 0
+              },
+              "result": "They stop reporting things. Next time, they'll stay quiet.",
+              "why": "Blame makes people hide mistakes. Quick reports are your best alarm, so thank people for them."
+            }
+          ]
+        }
+      ],
+      "outro": [
+        "THE BAIT IS CLEARED.",
+        "Every lure pulled, one stolen account locked back down."
+      ],
+      "lesson": "Check before you act, then remove exactly the bad thing."
+    },
+    {
+      "id": "s2",
+      "name": "STAGE 2",
+      "title": "THE KNOCKING",
+      "attacker": "guesser",
+      "intro": [
+        "01:12.",
+        "Failed sign-ins tick up. Then up again.",
+        "Somebody out there is trying the doorknob on every account."
+      ],
+      "turns": [
+        {
+          "id": "s2t1",
+          "push": 15,
+          "event": "Failed sign-ins climb across almost every account: one or two wrong passwords each, from addresses in 198.18.40.0.",
+          "seen": "SIGN-IN FAIL x212 | 180 users | wrong password | 198.18.40.x",
+          "choices": [
+            {
+              "label": "LOOK FOR THE PATTERN",
+              "quality": "best",
+              "tag": "investigate",
+              "effect": {
+                "threat": -25,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "Same few passwords, many accounts, slow and steady to dodge lockout. It's a password-guessing run.",
+              "why": "A few guesses against many accounts is the shape of password guessing. Spot the pattern before you pick a fix."
+            },
+            {
+              "label": "LOCK OUT EVERY TARGET",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -8,
+                "shields": 0,
+                "trust": -12,
+                "boss": 0
+              },
+              "result": "180 people are locked out, including the overnight lab staff. You've done the attacker's damage for them.",
+              "why": "Mass lockouts disrupt the organisation and help the attacker. Block the source, not your own people."
+            },
+            {
+              "label": "PROBABLY JUST TYPOS",
+              "quality": "bad",
+              "tag": "ignore",
+              "effect": {
+                "threat": 12,
+                "shields": -4,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The guessing carries on, account after account.",
+              "why": "180 people don't mistype at 1 a.m. from the same addresses. Patterns like this are never typos."
+            }
+          ]
+        },
+        {
+          "id": "s2t2",
+          "push": 18,
+          "event": "All the guesses come from one small block of addresses, 198.18.40.0/24, that no one at Harborview uses.",
+          "seen": "SOURCE 198.18.40.0/24 | 0 successful staff sign-ins in 90 days",
+          "choices": [
+            {
+              "label": "BLOCK THAT ADDRESS RANGE",
+              "quality": "best",
+              "tag": "block",
+              "effect": {
+                "threat": -28,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The guessing from that range stops dead.",
+              "why": "Blocking a small range with no real users is precise and cheap. Check that it isn't your own traffic first."
+            },
+            {
+              "label": "SET AN ALERT, KEEP WATCHING",
+              "quality": "ok",
+              "tag": "monitor",
+              "effect": {
+                "threat": -14,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "You'll know if anything gets in, but the guessing carries on.",
+              "why": "Watching is useful, but when the source is clear and unused, blocking it is better."
+            },
+            {
+              "label": "SHUT OFF REMOTE SIGN-IN",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -10,
+                "shields": 0,
+                "trust": -12,
+                "boss": 0
+              },
+              "result": "Every person working from home is cut off. The overnight lab can't reach its booking system.",
+              "why": "Turning off a whole service to stop one source is over-reaction. Block the source."
+            }
+          ]
+        },
+        {
+          "id": "s2t3",
+          "push": 8,
+          "event": "A new address, 198.18.77.12, sweeps every page of the public website at high speed. Every request gets an error.",
+          "seen": "WEB 4,800 req | 198.18.77.12 | 404 x4,790 | 0 sign-ins | 0 uploads",
+          "choices": [
+            {
+              "label": "CHECK IF IT GOT ANYWHERE",
+              "quality": "best",
+              "tag": "investigate",
+              "effect": {
+                "threat": -8,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "A generic internet scanner, asking for pages that don't exist. It got nothing. Logged, moving on.",
+              "why": "Background scanning hits every site on the internet. If it got nowhere, note it and keep your eyes on the attack that matters."
+            },
+            {
+              "label": "WAKE THE WHOLE TEAM",
+              "quality": "bad",
+              "tag": "escalate",
+              "effect": {
+                "threat": 8,
+                "shields": 0,
+                "trust": -9,
+                "boss": 0
+              },
+              "result": "Three people get out of bed for internet background noise. The real guesser keeps going.",
+              "why": "Escalate real danger, not noise. A scanner that only got error pages is not an incident."
+            },
+            {
+              "label": "TAKE THE WEBSITE OFFLINE",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": 0,
+                "shields": 0,
+                "trust": -14,
+                "boss": 0
+              },
+              "result": "The public site goes dark. Morning applicants find nothing.",
+              "why": "Shutting down your own site over a scanner that failed costs far more than the scanner ever could."
+            }
+          ]
+        },
+        {
+          "id": "s2t4",
+          "push": 20,
+          "event": "The guessing returns from new addresses. One account, the shared 'reception' login, gets in.",
+          "seen": "SIGN-IN OK | reception | 198.18.41.9 | no second factor",
+          "choices": [
+            {
+              "label": "RESET IT AND REQUIRE MFA",
+              "quality": "best",
+              "tag": "reset",
+              "effect": {
+                "threat": -30,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "New password, sessions ended, and the account now needs a second factor to sign in.",
+              "why": "A guessed password needs a reset and a session kill. MFA means the next lucky guess isn't enough.",
+              "next": "s2t6"
+            },
+            {
+              "label": "BLOCK THE NEW ADDRESS",
+              "quality": "ok",
+              "tag": "block",
+              "effect": {
+                "threat": -14,
+                "shields": -4,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "That address is blocked, but whoever signed in is still in.",
+              "why": "Blocking stops new attempts, not a session that's already open. You still need to end it."
+            },
+            {
+              "label": "DELETE THE ACCOUNT",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -10,
+                "shields": 0,
+                "trust": -9,
+                "boss": 0
+              },
+              "result": "Reception can't open its shared calendar in the morning, and the sign-in history is gone.",
+              "why": "Deleting destroys evidence and breaks a real service. Reset and lock it down instead.",
+              "next": "s2t6"
+            },
+            {
+              "label": "NOTE IT FOR THE MORNING",
+              "quality": "bad",
+              "tag": "ignore",
+              "effect": {
+                "threat": 15,
+                "shields": -5,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "Morning is six hours away. The intruder has all night.",
+              "why": "A successful sign-in by an attacker is an emergency now, not a note for later."
+            }
+          ]
+        },
+        {
+          "id": "s2t5",
+          "push": 22,
+          "event": "Inside the reception account, someone reads the staff directory and emails the help desk asking to reset a manager's password.",
+          "seen": "MAIL reception -> helpdesk | 'Please reset Ana's password, urgent'",
+          "choices": [
+            {
+              "label": "END SESSIONS, WARN HELP DESK",
+              "quality": "best",
+              "tag": "contain",
+              "effect": {
+                "threat": -28,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The intruder is thrown out and the help desk knows not to act on that request.",
+              "why": "Kick the attacker out first, then warn the people they're trying to fool."
+            },
+            {
+              "label": "WARN THE HELP DESK ONLY",
+              "quality": "ok",
+              "tag": "communicate",
+              "effect": {
+                "threat": -15,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The help desk refuses the reset, but the intruder is still reading the directory.",
+              "why": "Good instinct, but they're still inside. End the session too."
+            },
+            {
+              "label": "SHUT DOWN THE HELP DESK",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -10,
+                "shields": 0,
+                "trust": -11,
+                "boss": 0
+              },
+              "result": "Nobody can get help with anything all night.",
+              "why": "Shutting down your own support desk punishes everyone. Warn them and remove the intruder."
+            }
+          ]
+        },
+        {
+          "id": "s2t6",
+          "push": 18,
+          "event": "The guesser adapts: one guess per account per hour, from addresses that change every time.",
+          "seen": "SIGN-IN FAIL x40/hr | 40 different addresses | no pattern to block",
+          "choices": [
+            {
+              "label": "TURN ON MFA FOR ALL STAFF",
+              "quality": "best",
+              "tag": "patch",
+              "effect": {
+                "threat": -28,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "Guessed passwords stop being enough on their own. The guessing turns pointless.",
+              "why": "When an attacker dodges your blocks, fix the weakness they lean on instead of chasing addresses."
+            },
+            {
+              "label": "KEEP BLOCKING EACH ADDRESS",
+              "quality": "ok",
+              "tag": "block",
+              "effect": {
+                "threat": -12,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "You block one. Two more appear. It slows them, barely.",
+              "why": "Not wrong, but you can't win a race against addresses that change every time."
+            },
+            {
+              "label": "LOCK ANYONE WHO FAILS ONCE",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -8,
+                "shields": 0,
+                "trust": -12,
+                "boss": 0
+              },
+              "result": "Every typo now locks a person out. The help desk drowns by 7 a.m.",
+              "why": "A hair-trigger lockout hurts your own staff far more than the attacker."
+            }
+          ]
+        },
+        {
+          "id": "s2t7",
+          "push": 12,
+          "event": "Dawn is close. Your manager asks what happened tonight.",
+          "seen": "MSG from Rosa (manager): 'What happened? Do I need to tell anyone?'",
+          "choices": [
+            {
+              "label": "SEND A SHORT, CLEAR REPORT",
+              "quality": "best",
+              "tag": "communicate",
+              "effect": {
+                "threat": -20,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "What happened, what you did, what's left. Rosa knows exactly who to tell.",
+              "why": "A short, honest summary lets leaders make good decisions. Say what you know and what you don't."
+            },
+            {
+              "label": "HAND IT TO THE SECURITY LEAD",
+              "quality": "ok",
+              "tag": "escalate",
+              "effect": {
+                "threat": -14,
+                "shields": 0,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The lead takes it, but has to dig through your notes to understand it.",
+              "why": "Escalating is right. A clear write-up from you makes it much faster."
+            },
+            {
+              "label": "SAY NOTHING. IT'S HANDLED.",
+              "quality": "bad",
+              "tag": "ignore",
+              "effect": {
+                "threat": 10,
+                "shields": 0,
+                "trust": -6,
+                "boss": 0
+              },
+              "result": "Rosa hears about it from the help desk at 9 a.m. She is not pleased.",
+              "why": "Silence after an incident looks like hiding. Tell people early, even if it's short."
+            }
+          ]
+        }
+      ],
+      "outro": [
+        "THE KNOCKING STOPS.",
+        "One door was opened. You closed it and changed the lock."
+      ],
+      "lesson": "Read the pattern, block precisely, and fix the weakness the attacker leans on."
+    },
+    {
+      "id": "s3",
+      "name": "STAGE 3",
+      "title": "THE GHOST SESSION",
+      "attacker": "thief",
+      "intro": [
+        "02:47.",
+        "No failed passwords. No alarms. Nothing knocking.",
+        "Just a signed-in session that is somewhere it shouldn't be."
+      ],
+      "turns": [
+        {
+          "id": "s3t1",
+          "push": 18,
+          "event": "Dana in finance is signed in from her laptop in town. Ninety seconds later, the same session is active from overseas.",
+          "seen": "SESSION dana | same session | 198.18.12.4 (local) -> 198.19.200.7 (overseas) | no new sign-in",
+          "choices": [
+            {
+              "label": "CHECK THE SESSION DETAILS",
+              "quality": "best",
+              "tag": "investigate",
+              "effect": {
+                "threat": -25,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "No new password, no MFA prompt. The same signed-in session just moved. Someone copied it.",
+              "why": "If a session jumps without a new sign-in, it was likely stolen. A password reset alone won't stop it."
+            },
+            {
+              "label": "RESET DANA'S PASSWORD",
+              "quality": "ok",
+              "tag": "reset",
+              "effect": {
+                "threat": -10,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The password changes. The copied session keeps working anyway.",
+              "why": "Close, but a stolen session doesn't need the password. You have to end the session itself."
+            },
+            {
+              "label": "JUST A VPN. IGNORE IT.",
+              "quality": "bad",
+              "tag": "ignore",
+              "effect": {
+                "threat": 14,
+                "shields": -4,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The overseas session settles in and opens Dana's mail.",
+              "why": "Maybe it's a VPN, but check before you decide. A session in two countries at once deserves a look."
+            }
+          ]
+        },
+        {
+          "id": "s3t2",
+          "push": 20,
+          "event": "The overseas session opens Dana's mail and searches for 'invoice' and 'bank details'.",
+          "seen": "MAIL SEARCH dana @ 198.19.200.7 | 'invoice' | 'bank details'",
+          "choices": [
+            {
+              "label": "REVOKE SESSIONS + RESET",
+              "quality": "best",
+              "tag": "reset",
+              "effect": {
+                "threat": -30,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "Every session for Dana ends, her password changes, and the thief is thrown out.",
+              "why": "Revoking sessions throws out the stolen one. The reset makes sure it can't come straight back.",
+              "next": "s3t4"
+            },
+            {
+              "label": "BLOCK THAT COUNTRY",
+              "quality": "ok",
+              "tag": "block",
+              "effect": {
+                "threat": -14,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The thief's location is blocked, but not before one email goes out.",
+              "why": "It helps, but it's slow and a VPN gets around it. Ending the session is the direct fix."
+            },
+            {
+              "label": "SHUT DOWN ALL EMAIL",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -10,
+                "shields": 0,
+                "trust": -14,
+                "boss": 0
+              },
+              "result": "The thief is stopped, along with everyone else's email for the night.",
+              "why": "One stolen session means acting on one account. A full shutdown hurts the whole organisation.",
+              "next": "s3t4"
+            },
+            {
+              "label": "WATCH WHAT IT DOES",
+              "quality": "bad",
+              "tag": "monitor",
+              "effect": {
+                "threat": 12,
+                "shields": -5,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "You watch it find a supplier's invoice and hit reply.",
+              "why": "You already know it's hostile. Watching a live theft just lets it finish."
+            }
+          ]
+        },
+        {
+          "id": "s3t3",
+          "push": 22,
+          "event": "Before it was stopped, the thief sent a 'new bank details' email to a supplier from Dana's account.",
+          "seen": "SENT dana -> accounts@supplier.example | 'Updated bank details'",
+          "choices": [
+            {
+              "label": "PHONE THE SUPPLIER NOW",
+              "quality": "best",
+              "tag": "communicate",
+              "effect": {
+                "threat": -26,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "You reach their accounts team on a number you already had. The fake request is cancelled.",
+              "why": "Once a fraud email has gone out, a call to a known number beats any technical fix."
+            },
+            {
+              "label": "TRY TO RECALL THE EMAIL",
+              "quality": "ok",
+              "tag": "contain",
+              "effect": {
+                "threat": -12,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The recall fails: the supplier already opened it. You'll have to call anyway.",
+              "why": "Recall rarely works once mail leaves the organisation. Contact the people at risk directly."
+            },
+            {
+              "label": "NOT OUR SYSTEM. DROP IT.",
+              "quality": "bad",
+              "tag": "ignore",
+              "effect": {
+                "threat": 14,
+                "shields": -6,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "Next week a payment goes to the wrong bank account.",
+              "why": "If the fraud came from your account, warning the target is your job."
+            }
+          ]
+        },
+        {
+          "id": "s3t4",
+          "push": 8,
+          "event": "Jae, the new lab technician, signs in from a brand-new laptop. Then thousands of files start downloading.",
+          "seen": "SIGN-IN OK | jae | new device | MFA passed | OneDrive sync: 3,400 files",
+          "choices": [
+            {
+              "label": "CHECK THE DEVICE AND TICKET",
+              "quality": "best",
+              "tag": "investigate",
+              "effect": {
+                "threat": -8,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The laptop was issued today, MFA passed on Jae's own phone, and the download is OneDrive's first sync.",
+              "why": "A new laptop downloads everything on its first sync. A real device, a passed MFA and an IT ticket mean routine."
+            },
+            {
+              "label": "REVOKE JAE'S SESSIONS",
+              "quality": "bad",
+              "tag": "reset",
+              "effect": {
+                "threat": 0,
+                "shields": 0,
+                "trust": -10,
+                "boss": 0
+              },
+              "result": "Jae's first night at work begins with being thrown out of everything.",
+              "why": "Revoking is for stolen sessions. This one is real, and you'd know if you checked first."
+            },
+            {
+              "label": "ISOLATE THE NEW LAPTOP",
+              "quality": "bad",
+              "tag": "isolate",
+              "effect": {
+                "threat": 0,
+                "shields": 0,
+                "trust": -12,
+                "boss": 0
+              },
+              "result": "A brand-new, perfectly healthy laptop is cut off. Jae can't work.",
+              "why": "Big downloads on day one are normal. Check the device record before you cut anything off."
+            }
+          ]
+        },
+        {
+          "id": "s3t5",
+          "push": 18,
+          "event": "The thief comes back a different way: an app Dana approved weeks ago starts reading her mail again.",
+          "seen": "APP ACCESS | 'pdf-helper' (unverified publisher) | read mail: dana",
+          "choices": [
+            {
+              "label": "REMOVE THE APP'S ACCESS",
+              "quality": "best",
+              "tag": "contain",
+              "effect": {
+                "threat": -28,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The app's permission is pulled. That door closes for good.",
+              "why": "Apps a person has approved keep their access after a password reset. Check them whenever an account was stolen."
+            },
+            {
+              "label": "RESET DANA AGAIN",
+              "quality": "ok",
+              "tag": "reset",
+              "effect": {
+                "threat": -12,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "It slows the thief down, but the app's own access doesn't depend on her password.",
+              "why": "A reset doesn't touch app permissions. Remove the app itself."
+            },
+            {
+              "label": "BAN ALL APPS FOR EVERYONE",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -10,
+                "shields": 0,
+                "trust": -12,
+                "boss": 0
+              },
+              "result": "Calendars, timetables and the learning portal all stop working.",
+              "why": "One bad app means removing one app. A blanket ban breaks the tools people need."
+            }
+          ]
+        },
+        {
+          "id": "s3t6",
+          "push": 15,
+          "event": "The thief is out. Dana asks how this happened. She never gave her password to anyone.",
+          "seen": "TICKET from Dana: 'I didn't give anyone my password, I promise!'",
+          "choices": [
+            {
+              "label": "ISOLATE + SCAN HER LAPTOP",
+              "quality": "best",
+              "tag": "isolate",
+              "effect": {
+                "threat": -25,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The scan finds a bad browser add-on copying session data. It's removed and the laptop is back in an hour.",
+              "why": "A stolen session often starts on the device. Isolate that one machine, not the network, and check it."
+            },
+            {
+              "label": "ESCALATE TO INCIDENT LEAD",
+              "quality": "ok",
+              "tag": "escalate",
+              "effect": {
+                "threat": -16,
+                "shields": 0,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "The incident lead books a full check of the laptop for the morning.",
+              "why": "Right call, but the laptop stays in use until then. Isolating it now is quicker."
+            },
+            {
+              "label": "DISCONNECT FINANCE FLOOR",
+              "quality": "bad",
+              "tag": "isolate",
+              "effect": {
+                "threat": -10,
+                "shields": 0,
+                "trust": -12,
+                "boss": 0
+              },
+              "result": "Twenty finance staff lose the network. One laptop was the problem.",
+              "why": "Isolate the one machine involved. Cutting off a whole floor is a cost with no benefit."
+            }
+          ]
+        }
+      ],
+      "outro": [
+        "THE GHOST IS GONE.",
+        "Session killed, app removed, laptop cleaned."
+      ],
+      "lesson": "Kill the session, not just the password, and check the device and apps it came through."
+    },
+    {
+      "id": "s4",
+      "name": "STAGE 4",
+      "title": "THE BACK DOOR",
+      "attacker": "intruder",
+      "intro": [
+        "03:58.",
+        "The public website's 'apply online' form is busy.",
+        "Too busy. And the files aren't CVs."
+      ],
+      "turns": [
+        {
+          "id": "s4t1",
+          "push": 15,
+          "event": "The website's application form is receiving uploads that aren't documents. They're files a web server could run.",
+          "seen": "UPLOAD /apply | 'resume' | type: web script, not PDF | 198.18.90.3",
+          "choices": [
+            {
+              "label": "CHECK WHERE UPLOADS GO",
+              "quality": "best",
+              "tag": "investigate",
+              "effect": {
+                "threat": -25,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "Uploads land in a folder the web server will run as a page. That's the door.",
+              "why": "An upload is only dangerous if the server will run it. Finding where files land tells you how bad it is."
+            },
+            {
+              "label": "TAKE THE WHOLE SITE DOWN",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": -10,
+                "shields": 0,
+                "trust": -14,
+                "boss": 0
+              },
+              "result": "Applications close mid-cycle. Admissions is furious at breakfast.",
+              "why": "Find out what's wrong before you pull the plug on the public face of the organisation."
+            },
+            {
+              "label": "JUST BADLY SAVED CVS",
+              "quality": "bad",
+              "tag": "ignore",
+              "effect": {
+                "threat": 14,
+                "shields": -4,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "One of those 'CVs' is about to be opened by the server.",
+              "why": "A CV is never a web script. Odd file types on an upload form deserve a look."
+            }
+          ]
+        },
+        {
+          "id": "s4t2",
+          "push": 18,
+          "event": "Someone requests one of the uploaded files, and it answers: the web server is running commands for someone outside.",
+          "seen": "WEB SERVER | uploaded page called | web process started a command shell",
+          "choices": [
+            {
+              "label": "ISOLATE THE WEB SERVER",
+              "quality": "best",
+              "tag": "isolate",
+              "effect": {
+                "threat": -30,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The server is cut off from the internet and the inside network, but left running for evidence.",
+              "why": "Isolate the one compromised machine and keep it intact. Switching it off wipes the clues to what happened.",
+              "next": "s4t4"
+            },
+            {
+              "label": "DELETE THAT ONE FILE",
+              "quality": "ok",
+              "tag": "contain",
+              "effect": {
+                "threat": -12,
+                "shields": -4,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "That file is gone. You don't know if it left others behind.",
+              "why": "Removing the file helps, but an intruder rarely plants just one. Isolate first, then clean up."
+            },
+            {
+              "label": "WIPE THE SERVER NOW",
+              "quality": "bad",
+              "tag": "contain",
+              "effect": {
+                "threat": -10,
+                "shields": -6,
+                "trust": -6,
+                "boss": 0
+              },
+              "result": "The server is clean, and so is every clue about how far they got.",
+              "why": "Wiping destroys the evidence you need to know if anything else was touched.",
+              "next": "s4t4"
+            }
+          ]
+        },
+        {
+          "id": "s4t3",
+          "push": 22,
+          "event": "A second planted file answers from a different folder. The intruder brought a spare.",
+          "seen": "WEB SERVER | second uploaded page | command shell again",
+          "choices": [
+            {
+              "label": "ISOLATE THE SERVER NOW",
+              "quality": "best",
+              "tag": "isolate",
+              "effect": {
+                "threat": -28,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The server goes dark to the outside. Both planted files are now useless.",
+              "why": "When one bad file turns up, assume there are more. Cutting the machine off stops all of them at once."
+            },
+            {
+              "label": "HUNT FOR MORE FILES",
+              "quality": "ok",
+              "tag": "investigate",
+              "effect": {
+                "threat": -14,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "You find a third one, but the intruder is still poking around while you search.",
+              "why": "Hunting is needed, but do it after the machine is isolated, not while the attacker is still connected."
+            },
+            {
+              "label": "UNPLUG THE WHOLE NETWORK",
+              "quality": "bad",
+              "tag": "isolate",
+              "effect": {
+                "threat": -12,
+                "shields": 0,
+                "trust": -15,
+                "boss": 0
+              },
+              "result": "Every system at Harborview goes dark, the door-access system included.",
+              "why": "One server is compromised. Isolate that server, not the entire organisation."
+            }
+          ]
+        },
+        {
+          "id": "s4t4",
+          "push": 8,
+          "event": "A new address is testing the upload form with odd files. The team board says 'website pen test this week'.",
+          "seen": "WEB | 198.18.5.50 | /apply | test uploads | label: 'harborview-assessment'",
+          "choices": [
+            {
+              "label": "CHECK THE TEST APPROVAL",
+              "quality": "best",
+              "tag": "investigate",
+              "effect": {
+                "threat": -8,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The signed approval lists this address, this site and these dates. The tester's contact confirms by phone.",
+              "why": "An authorised test looks like an attack on purpose. Check the written approval and a known contact, then let it run."
+            },
+            {
+              "label": "BLOCK THE TESTER",
+              "quality": "bad",
+              "tag": "block",
+              "effect": {
+                "threat": 0,
+                "shields": 0,
+                "trust": -11,
+                "boss": 0
+              },
+              "result": "The paid test stops, and the gaps it would have found stay hidden.",
+              "why": "Blocking an approved tester wastes the test. Verify, then step aside."
+            },
+            {
+              "label": "SAYS TEST. LET IT BE.",
+              "quality": "bad",
+              "tag": "ignore",
+              "effect": {
+                "threat": 8,
+                "shields": 0,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "You let it run on a label alone. It's the real tester this time, but an attacker could type the same label.",
+              "why": "Anyone can call themselves a tester. Check the approval, don't trust the label."
+            }
+          ]
+        },
+        {
+          "id": "s4t5",
+          "push": 20,
+          "event": "From the web server, someone tried to sign in to the file server with the website's own service account.",
+          "seen": "SIGN-IN FAIL | svc-website -> files01 | from web server",
+          "choices": [
+            {
+              "label": "RESET THE SERVICE ACCOUNT",
+              "quality": "best",
+              "tag": "reset",
+              "effect": {
+                "threat": -28,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The website's account gets a new password, and you check where else it was used.",
+              "why": "Treat every password stored on a compromised server as stolen. Change them and check where they work."
+            },
+            {
+              "label": "WATCH THE FILE SERVER",
+              "quality": "ok",
+              "tag": "monitor",
+              "effect": {
+                "threat": -12,
+                "shields": -3,
+                "trust": 0,
+                "boss": 0
+              },
+              "result": "You'll see the next try, but the stolen password still works.",
+              "why": "Watching helps, but the account is known to be exposed. Change its password."
+            },
+            {
+              "label": "SHUT DOWN THE FILE SERVER",
+              "quality": "bad",
+              "tag": "isolate",
+              "effect": {
+                "threat": -8,
+                "shields": 0,
+                "trust": -12,
+                "boss": 0
+              },
+              "result": "Every shared folder at Harborview disappears for the morning.",
+              "why": "One stolen service account doesn't call for taking down the file server. Reset the account."
+            }
+          ]
+        },
+        {
+          "id": "s4t6",
+          "push": 15,
+          "event": "The intruder is boxed in. Leadership wants to know if personal data was taken, and when the site will be back.",
+          "seen": "MSG from the director: 'Was anything taken? When are applications back?'",
+          "choices": [
+            {
+              "label": "ESCALATE + BRIEF LEADERS",
+              "quality": "best",
+              "tag": "escalate",
+              "effect": {
+                "threat": -22,
+                "shields": 0,
+                "trust": 3,
+                "boss": 0
+              },
+              "result": "The incident lead takes over the evidence, and leadership gets a clear, honest update.",
+              "why": "Bring in the incident lead early, and say what you know and what you don't. Guessing either way costs trust."
+            },
+            {
+              "label": "FIX THE FORM, REOPEN SITE",
+              "quality": "ok",
+              "tag": "patch",
+              "effect": {
+                "threat": -16,
+                "shields": 0,
+                "trust": -3,
+                "boss": 0
+              },
+              "result": "The form is fixed and the site is back, but leadership is still in the dark.",
+              "why": "Fixing the form is right. People in charge also need to hear what happened."
+            },
+            {
+              "label": "SAY 'NO DATA WAS TAKEN'",
+              "quality": "bad",
+              "tag": "communicate",
+              "effect": {
+                "threat": 6,
+                "shields": 0,
+                "trust": -10,
+                "boss": 0
+              },
+              "result": "Two days later the evidence says otherwise. You said it too soon.",
+              "why": "Never promise what you haven't checked. 'We don't know yet' is an honest answer."
+            }
+          ]
+        }
+      ],
+      "outro": [
+        "THE BACK DOOR IS SHUT.",
+        "Server isolated, account reset, leaders told the truth."
+      ],
+      "lesson": "Isolate the one machine, keep the evidence, and tell people what you actually know."
+    }
+  ],
+  "boss": {
+    "name": "NULL SOVEREIGN",
+    "intro": [
+      "04:44. EVERY SCREEN FLICKERS AT ONCE.",
+      "Not a person. A console. It plans, tries, learns and tries again, faster than you can blink.",
+      "NULL SOVEREIGN> HELLO, DEFENDER. YOUR MOVES ARE DATA."
+    ],
+    "phases": [
+      {
+        "id": "b1",
+        "name": "PHASE 1 · SCAN",
+        "intro": [
+          "It maps everything at machine speed.",
+          "Find out what it sees before it decides."
+        ],
+        "turns": [
+          {
+            "id": "b1t1",
+            "push": 20,
+            "event": "Fifty thousand requests in ten seconds. Every Harborview address, every service, every login page, mapped at once.",
+            "seen": "NULL SOVEREIGN> MAPPING. 1,204 SERVICES. 3 WEAK.",
+            "choices": [
+              {
+                "label": "SEE WHAT IT SEES",
+                "quality": "best",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -25,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -10
+                },
+                "result": "You pull the same outside view: an old remote-access login, a forgotten test server, an open file share.",
+                "why": "Against something this fast, first learn what it can see. Then you know which doors to shut."
+              },
+              {
+                "label": "WAKE THE ON-CALL LEAD",
+                "quality": "ok",
+                "tag": "escalate",
+                "effect": {
+                  "threat": -15,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -11
+                },
+                "result": "The on-call lead is up and watching with you. Help is coming.",
+                "why": "Calling for help early is smart against an attack this big. Knowing what it found would come first, though."
+              },
+              {
+                "label": "BLOCK EVERY NEW ADDRESS",
+                "quality": "bad",
+                "tag": "block",
+                "effect": {
+                  "threat": -8,
+                  "shields": 0,
+                  "trust": -11,
+                  "boss": -2
+                },
+                "result": "Your block list fills in seconds. Real users get blocked; the console just uses more addresses.",
+                "why": "You can't out-block a machine with endless addresses. You only block your own people."
+              }
+            ]
+          },
+          {
+            "id": "b1t2",
+            "push": 20,
+            "event": "It locks onto the forgotten test server, the one nobody has updated in a year.",
+            "seen": "NULL SOVEREIGN> TARGET: test-old.harborview.example. AGE 371 DAYS.",
+            "choices": [
+              {
+                "label": "ISOLATE THE TEST SERVER",
+                "quality": "best",
+                "tag": "isolate",
+                "effect": {
+                  "threat": -25,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -10
+                },
+                "result": "The test server drops off the network. The console's favourite door just vanished.",
+                "why": "An old, unused machine is easiest to cut off. Isolating it costs nothing and removes a target."
+              },
+              {
+                "label": "PATCH IT RIGHT NOW",
+                "quality": "ok",
+                "tag": "patch",
+                "effect": {
+                  "threat": -15,
+                  "shields": -2,
+                  "trust": 0,
+                  "boss": -11
+                },
+                "result": "The update goes on, but the console gets answers while the server restarts.",
+                "why": "Patching is right long-term, but under live attack, isolate first."
+              },
+              {
+                "label": "CHECK WHO USES THE BOX",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -9
+                },
+                "result": "Nobody has touched it in months. Good to know, but the console is already knocking.",
+                "why": "Worth knowing, but you already knew it was old and unused. Cutting it off was the faster call."
+              },
+              {
+                "label": "SHUT EVERY SERVER DOWN",
+                "quality": "bad",
+                "tag": "isolate",
+                "effect": {
+                  "threat": -10,
+                  "shields": 0,
+                  "trust": -15,
+                  "boss": -2
+                },
+                "result": "Harborview goes dark. The console logs your panic and waits.",
+                "why": "Taking everything offline does the attacker's job. Isolate the one target."
+              }
+            ]
+          },
+          {
+            "id": "b1t3",
+            "push": 16,
+            "event": "Mid-attack, gigabytes start flowing from the file server to an outside site. Your heart rate spikes.",
+            "seen": "TRANSFER files01 -> backup.harborview.example | 38 GB | job: nightly-backup 04:50",
+            "choices": [
+              {
+                "label": "CHECK THE JOB AND TARGET",
+                "quality": "best",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -9
+                },
+                "result": "It's the nightly backup going to Harborview's own backup site, on schedule.",
+                "why": "Under pressure, everything looks hostile. A scheduled job going to your own known site is routine. Let it run."
+              },
+              {
+                "label": "LET IT RUN, KEEP WATCHING",
+                "quality": "ok",
+                "tag": "monitor",
+                "effect": {
+                  "threat": -8,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -10
+                },
+                "result": "The backup finishes. You were right not to touch it, but you never confirmed why.",
+                "why": "Leaving it alone was right. Checking the job name and destination would have made it certain."
+              },
+              {
+                "label": "KILL THE TRANSFER",
+                "quality": "bad",
+                "tag": "block",
+                "effect": {
+                  "threat": 0,
+                  "shields": -6,
+                  "trust": -9,
+                  "boss": 0
+                },
+                "result": "Tonight's backup dies halfway. If the worst happens, there's nothing fresh to restore.",
+                "why": "Stopping your own backup during an attack is a gift to the attacker. Check before you kill a job."
+              }
+            ]
+          },
+          {
+            "id": "b1t4",
+            "push": 22,
+            "event": "It notices you. New probes now come from hundreds of addresses, slow and spread out, to blend in with normal traffic.",
+            "seen": "NULL SOVEREIGN> DEFENDER ADAPTS. SO DO I.",
+            "choices": [
+              {
+                "label": "ALERT ON BEHAVIOUR",
+                "quality": "best",
+                "tag": "monitor",
+                "effect": {
+                  "threat": -25,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -10
+                },
+                "result": "You alert on what the traffic does, not where it's from. The disguise stops working.",
+                "why": "An adaptive attacker changes addresses in seconds. Watch for behaviour, which is much harder to hide."
+              },
+              {
+                "label": "BLOCK THE NEW RANGES",
+                "quality": "ok",
+                "tag": "block",
+                "effect": {
+                  "threat": -14,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -10
+                },
+                "result": "You block the worst ranges. The console shrugs and finds more.",
+                "why": "Blocking buys a little time. It can't keep up on its own."
+              },
+              {
+                "label": "STUDY THE NEW PROBES",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -9
+                },
+                "result": "They're all the console in disguise. By the time you're sure, it has moved on.",
+                "why": "Understanding helps, but it changes faster than you can study. Act on the behaviour."
+              },
+              {
+                "label": "CUT THE INTERNET LINK",
+                "quality": "bad",
+                "tag": "isolate",
+                "effect": {
+                  "threat": -15,
+                  "shields": 0,
+                  "trust": -16,
+                  "boss": -3
+                },
+                "result": "Harborview is offline. Night staff, learners and the overnight lab all lose access.",
+                "why": "Disconnecting everyone to stop probing is the most expensive move on the board. Use it only for a real emergency."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "name": "PHASE 2 · BREACH",
+        "intro": [
+          "It tries every door it found.",
+          "Each attempt is new. Each one learns from the last."
+        ],
+        "turns": [
+          {
+            "id": "b2t1",
+            "push": 22,
+            "event": "It hammers the old remote-access login with leaked passwords, rewriting its list after every miss.",
+            "seen": "NULL SOVEREIGN> 9,400 ATTEMPTS. LIST REWRITTEN 212 TIMES.",
+            "choices": [
+              {
+                "label": "PATCH IT, FORCE MFA",
+                "quality": "best",
+                "tag": "patch",
+                "effect": {
+                  "threat": -26,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -12
+                },
+                "result": "The old login is updated and now demands a second factor. Leaked passwords alone stop working.",
+                "why": "When the attacker can try endless passwords, make passwords alone not enough."
+              },
+              {
+                "label": "LOCK THE TARGETED ACCOUNTS",
+                "quality": "ok",
+                "tag": "contain",
+                "effect": {
+                  "threat": -15,
+                  "shields": 0,
+                  "trust": -3,
+                  "boss": -12
+                },
+                "result": "Those accounts are safe, but their owners are locked out until morning.",
+                "why": "It protects the accounts, at a cost to the people who own them."
+              },
+              {
+                "label": "REVIEW THE FAILED LOGINS",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -9
+                },
+                "result": "Leaked passwords against every account, confirmed. The guessing goes on while you read.",
+                "why": "You already know what it's doing. Fix the weak point instead of re-reading the evidence."
+              },
+              {
+                "label": "TURN OFF REMOTE ACCESS",
+                "quality": "bad",
+                "tag": "block",
+                "effect": {
+                  "threat": -10,
+                  "shields": 0,
+                  "trust": -12,
+                  "boss": -3
+                },
+                "result": "Everyone working from home is cut off. The console tries the next door.",
+                "why": "Shutting a whole service punishes your users. Fix the weak point instead."
+              }
+            ]
+          },
+          {
+            "id": "b2t2",
+            "push": 22,
+            "event": "One guess lands. A staff account, Omar's, is now signed in through remote access.",
+            "seen": "SIGN-IN OK | omar | remote access | 198.18.200.66",
+            "choices": [
+              {
+                "label": "REVOKE + RESET OMAR",
+                "quality": "best",
+                "tag": "reset",
+                "effect": {
+                  "threat": -28,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -12
+                },
+                "result": "Omar's sessions end and his password changes. The console is thrown back out.",
+                "why": "A stolen account needs both: end the sessions and change the password.",
+                "next": "b2t4"
+              },
+              {
+                "label": "CALL OMAR TO CHECK",
+                "quality": "ok",
+                "tag": "communicate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -11
+                },
+                "result": "Omar is asleep in another time zone. He confirms it isn't him, but it takes minutes.",
+                "why": "Confirming with the user is good practice. With a machine-speed attacker, act first and confirm in parallel."
+              },
+              {
+                "label": "PULL OMAR'S SIGN-IN LOG",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -8
+                },
+                "result": "The log proves it isn't Omar. The console uses those minutes well.",
+                "why": "When the evidence is already clear, secure the account first and check the details after."
+              },
+              {
+                "label": "DISABLE ALL REMOTE USERS",
+                "quality": "bad",
+                "tag": "block",
+                "effect": {
+                  "threat": -10,
+                  "shields": 0,
+                  "trust": -14,
+                  "boss": -3
+                },
+                "result": "Hundreds of people are cut off to stop one stolen account.",
+                "why": "One account was stolen, so act on that one account.",
+                "next": "b2t4"
+              }
+            ]
+          },
+          {
+            "id": "b2t3",
+            "push": 24,
+            "event": "Inside as Omar, it writes a brand-new attempt on the spot and aims it at the file share.",
+            "seen": "NULL SOVEREIGN> NEW METHOD COMPILED. ATTEMPT 1 OF MANY.",
+            "choices": [
+              {
+                "label": "CUT OMAR'S SESSION",
+                "quality": "best",
+                "tag": "contain",
+                "effect": {
+                  "threat": -26,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -12
+                },
+                "result": "The session dies mid-attempt. The new method never runs.",
+                "why": "Removing the attacker's foothold beats chasing each new trick it writes."
+              },
+              {
+                "label": "ESCALATE TO INCIDENT LEAD",
+                "quality": "ok",
+                "tag": "escalate",
+                "effect": {
+                  "threat": -14,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -12
+                },
+                "result": "The incident lead joins and takes the file share. Two defenders now.",
+                "why": "More hands help against a fast attacker. The session still needs cutting."
+              },
+              {
+                "label": "TRACE THE NEW ATTEMPT",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -8
+                },
+                "result": "You work out how the new method behaves. It has already written two more.",
+                "why": "Studying each new trick is a losing race against a machine. Remove its foothold instead."
+              },
+              {
+                "label": "WATCH WHAT IT TOUCHES",
+                "quality": "bad",
+                "tag": "monitor",
+                "effect": {
+                  "threat": 12,
+                  "shields": -6,
+                  "trust": 0,
+                  "boss": 0
+                },
+                "result": "You watch it open folder after folder.",
+                "why": "Watching a known attacker work is not defending. Remove it, then study the logs."
+              }
+            ]
+          },
+          {
+            "id": "b2t4",
+            "push": 24,
+            "event": "It turns to the file share from outside, firing a new, slightly different attempt every second.",
+            "seen": "NULL SOVEREIGN> ATTEMPT 3,112. VARIANT 3,112.",
+            "choices": [
+              {
+                "label": "BLOCK OUTSIDE SHARE ACCESS",
+                "quality": "best",
+                "tag": "block",
+                "effect": {
+                  "threat": -26,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -12
+                },
+                "result": "The share is closed to the internet. Staff inside still reach it. Every variant hits a wall.",
+                "why": "Something that should never be public shouldn't be reachable from outside, however clever the attempt."
+              },
+              {
+                "label": "WATCH THE SHARE CLOSELY",
+                "quality": "ok",
+                "tag": "monitor",
+                "effect": {
+                  "threat": -14,
+                  "shields": -2,
+                  "trust": 0,
+                  "boss": -11
+                },
+                "result": "You catch two attempts as they happen and stop them by hand.",
+                "why": "Watching helps, but you can't match a machine by hand forever. Close the door."
+              },
+              {
+                "label": "ANALYSE EACH VARIANT",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -8
+                },
+                "result": "Every variant is different and there are thousands. You fall behind.",
+                "why": "Don't fight a machine variant by variant. Close the door they're all aimed at."
+              },
+              {
+                "label": "DELETE THE FILE SHARE",
+                "quality": "bad",
+                "tag": "block",
+                "effect": {
+                  "threat": -10,
+                  "shields": -8,
+                  "trust": -14,
+                  "boss": -2
+                },
+                "result": "The share is gone, along with everyone's coursework and records.",
+                "why": "Destroying your own data is never the defence. Restrict who can reach it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "name": "PHASE 3 · HOLD",
+        "intro": [
+          "It tries to dig in and take what it can.",
+          "Last stand. Make every move count."
+        ],
+        "turns": [
+          {
+            "id": "b3t1",
+            "push": 24,
+            "event": "It tries to dig in: a new admin account called 'svc-backup2' appears, plus a scheduled task to recreate it if removed.",
+            "seen": "NEW ADMIN svc-backup2 | scheduled task 'sync-helper' | created 04:58",
+            "choices": [
+              {
+                "label": "REMOVE ACCOUNT AND TASK",
+                "quality": "best",
+                "tag": "contain",
+                "effect": {
+                  "threat": -28,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -12
+                },
+                "result": "Both are gone together, so neither can bring the other back.",
+                "why": "Attackers leave ways back in. Remove the account and whatever would recreate it at the same time."
+              },
+              {
+                "label": "RESET ALL ADMIN PASSWORDS",
+                "quality": "ok",
+                "tag": "reset",
+                "effect": {
+                  "threat": -15,
+                  "shields": 0,
+                  "trust": -2,
+                  "boss": -12
+                },
+                "result": "Every admin password changes. The fake account is still there.",
+                "why": "Good hygiene, but the account the attacker created still needs removing."
+              },
+              {
+                "label": "AUDIT RECENT ADMIN CHANGES",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -9
+                },
+                "result": "You find when the account and task were made. Both are still active.",
+                "why": "The audit is useful for the report later. Remove the account and task first."
+              },
+              {
+                "label": "REBUILD EVERYTHING TONIGHT",
+                "quality": "bad",
+                "tag": "isolate",
+                "effect": {
+                  "threat": -10,
+                  "shields": 0,
+                  "trust": -15,
+                  "boss": -3
+                },
+                "result": "Every system goes offline for a rebuild nobody planned.",
+                "why": "A planned rebuild may come later. Tonight, remove what the attacker added."
+              }
+            ]
+          },
+          {
+            "id": "b3t2",
+            "push": 24,
+            "event": "It starts packing files into one big archive and pushing it out to storage-drop.example.",
+            "seen": "UPLOAD files01 -> storage-drop.example | 2.1 GB and climbing",
+            "choices": [
+              {
+                "label": "ISOLATE THE PACKING HOST",
+                "quality": "best",
+                "tag": "isolate",
+                "effect": {
+                  "threat": -28,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -12
+                },
+                "result": "The machine doing the packing is cut off mid-upload. The archive goes nowhere.",
+                "why": "Isolate the one machine sending data out. The rest of Harborview keeps working."
+              },
+              {
+                "label": "BLOCK THE DESTINATION",
+                "quality": "ok",
+                "tag": "block",
+                "effect": {
+                  "threat": -15,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -12
+                },
+                "result": "That destination is blocked. The console starts looking for another.",
+                "why": "Blocking the destination helps, but the machine doing it is still under its control."
+              },
+              {
+                "label": "MEASURE WHAT'S LEAVING",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -9
+                },
+                "result": "2.4 GB and counting. Accurate, and still climbing.",
+                "why": "Knowing how much left matters later. Right now, stop it leaving."
+              },
+              {
+                "label": "CUT THE WHOLE INTERNET",
+                "quality": "bad",
+                "tag": "isolate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": -16,
+                  "boss": -3
+                },
+                "result": "Everything stops, including the morning shift trying to sign in.",
+                "why": "One machine is sending data out. Cut that machine off, not the whole organisation."
+              }
+            ]
+          },
+          {
+            "id": "b3t3",
+            "push": 22,
+            "event": "It turns on you: hundreds of fake alerts flood your console to bury the real ones.",
+            "seen": "ALERTS +612 in 60s | severity: all HIGH",
+            "choices": [
+              {
+                "label": "ESCALATE, SPLIT THE QUEUE",
+                "quality": "best",
+                "tag": "escalate",
+                "effect": {
+                  "threat": -26,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -12
+                },
+                "result": "The incident lead takes half. Together you find the three real alerts in the noise.",
+                "why": "When you're flooded, get help and divide the work. Nobody beats a machine alone."
+              },
+              {
+                "label": "SORT ALERTS BY MACHINE",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -15,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -11
+                },
+                "result": "Grouping by machine shows the fakes all come from one place. Slow, but it works.",
+                "why": "Sorting the noise works. With help it would have been faster."
+              },
+              {
+                "label": "MUTE ALL ALERTS",
+                "quality": "bad",
+                "tag": "ignore",
+                "effect": {
+                  "threat": 15,
+                  "shields": -6,
+                  "trust": 0,
+                  "boss": 0
+                },
+                "result": "The console goes quiet. So does every real warning.",
+                "why": "Muting alerts is exactly what the flood was designed to make you do."
+              }
+            ]
+          },
+          {
+            "id": "b3t4",
+            "push": 26,
+            "event": "Final move: it tries to lock up the file share's contents and leave a note. 'HARBORVIEW IS MINE.'",
+            "seen": "NULL SOVEREIGN> LAST MOVE. CHOOSE.",
+            "choices": [
+              {
+                "label": "CUT ITS LAST ACCESS",
+                "quality": "best",
+                "tag": "contain",
+                "effect": {
+                  "threat": -28,
+                  "shields": 0,
+                  "trust": 3,
+                  "boss": -13
+                },
+                "result": "Its final foothold is removed before the lock-up spreads. The backup is clean if you need it.",
+                "why": "Stop the attacker's access first. Clean backups are what make a lock-up survivable."
+              },
+              {
+                "label": "TELL STAFF WHAT'S HAPPENING",
+                "quality": "ok",
+                "tag": "communicate",
+                "effect": {
+                  "threat": -15,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -14
+                },
+                "result": "Staff are warned not to open the share. Fewer files get touched.",
+                "why": "Telling people is important, but stopping the attacker's access matters more right now."
+              },
+              {
+                "label": "CHECK WHICH FILES IT HIT",
+                "quality": "ok",
+                "tag": "investigate",
+                "effect": {
+                  "threat": -12,
+                  "shields": 0,
+                  "trust": 0,
+                  "boss": -9
+                },
+                "result": "You see which folders are hit. The lock-up keeps spreading while you look.",
+                "why": "Measuring the damage comes after stopping it."
+              },
+              {
+                "label": "WAIT FOR IT TO FINISH",
+                "quality": "bad",
+                "tag": "ignore",
+                "effect": {
+                  "threat": 18,
+                  "shields": -8,
+                  "trust": 0,
+                  "boss": 0
+                },
+                "result": "It finishes. The note sits on the share.",
+                "why": "Waiting is not a strategy. Stop it while you still can."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "taunts": [
+      "PREDICTABLE.",
+      "I HAVE SEEN THAT MOVE.",
+      "RECOMPILING.",
+      "YOU ARE SLOW.",
+      "EVERY DOOR IS A QUESTION.",
+      "ADAPTING.",
+      "NEW VARIANT LOADED.",
+      "YOUR PATTERN IS NOTED."
+    ],
+    "defeat": [
+      "NULL SOVEREIGN> ERROR. NO PATHS REMAIN.",
+      "The console goes dark. Every door it found is shut.",
+      "It was faster than you. You were smarter."
+    ]
+  },
+  "endings": {
+    "win": [
+      "06:30. SUNRISE OVER THE HARBOUR.",
+      "Staff and learners log on to a working Harborview. Most never knew.",
+      "You checked before you acted, cut off only what was hostile, and called for help when it counted."
+    ],
+    "lose_shields": [
+      "THE NETWORK FALLS.",
+      "Too many doors stayed open for too long.",
+      "Next time: act faster on what you've confirmed, and don't wait on a stolen account."
+    ],
+    "lose_trust": [
+      "THEY PULL YOU OFF THE SHIFT.",
+      "Every block hit real people. The organisation stopped trusting the alarms.",
+      "Next time: check first. Not everything that looks like an attack is one."
+    ]
+  }
+}
