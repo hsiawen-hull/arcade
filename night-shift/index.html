@@ -28,7 +28,7 @@
 
   <header id="hud" hidden>
     <div class="stage-label"></div>
-    <div class="hud-audio"><button class="hud-sound" type="button" aria-pressed="false">♪ MUSIC OFF</button><button class="hud-voice" type="button" aria-pressed="false">🗣 VOICE OFF</button></div>
+    <div class="hud-audio"><button class="hud-menu" type="button" title="Back to the title screen (Esc)">☰ MENU</button><button class="hud-sound" type="button" aria-pressed="false">♪ MUSIC OFF</button><button class="hud-voice" type="button" aria-pressed="false">🗣 VOICE OFF</button></div>
     <div class="meter" data-meter="shields"><span class="meter-label">SHIELDS</span><span class="meter-bar"><span class="meter-fill"></span></span><span class="meter-value"></span></div>
     <div class="meter" data-meter="trust"><span class="meter-label">TRUST</span><span class="meter-bar"><span class="meter-fill"></span></span><span class="meter-value"></span></div>
     <div class="meter" data-meter="threat"><span class="meter-label">THREAT</span><span class="meter-bar"><span class="meter-fill"></span></span><span class="meter-value"></span></div>
@@ -56,6 +56,12 @@
       <div class="actions" id="outcome-actions"></div>
     </div>
   </main>
+
+  <section id="quit-screen" class="overlay" hidden>
+    <h2 class="quit-title">QUIT TO TITLE?</h2>
+    <p class="quit-text">You'll lose your progress in this stage.</p>
+    <div class="actions" id="quit-actions"></div>
+  </section>
 
   <section id="ending-screen" class="overlay" hidden>
     <h1 class="ending-title"></h1>

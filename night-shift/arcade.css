@@ -213,3 +213,11 @@ body.reduced *,body.reduced *:before,body.reduced *:after{animation:none!importa
 @media(max-width:650px){#title-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#title-actions .small{min-height:40px}.ending-voice-controls{gap:3px}.ending-replay,.ending-stats,.ending-voice{font-size:.6em;min-height:34px;padding:4px}}
 /* Phones: compact audio labels so both HUD buttons stay readable (operator 2026-12-04) */
 @media(max-width:650px){.hud-audio .hud-sound,.hud-voice{font-size:.66em;padding:4px 7px;min-width:44px}}
+/* ☰ MENU button + quit box (operator 2026-12-04) */
+.hud-menu{appearance:none;font:inherit;font-size:.72em;font-weight:900;letter-spacing:.04em;color:#d6e6f5;padding:6px 9px;min-height:36px;cursor:pointer;background:linear-gradient(#2a3a58,#16223a);border:2px solid #7f9cba;border-bottom:4px solid #0a152d;border-radius:6px;box-shadow:inset 0 1px #d9faff44,0 2px 0 #040914;white-space:nowrap}
+.hud-menu:active{transform:translateY(2px);border-bottom-width:2px}
+.hud-menu:focus-visible{outline:2px solid #eaffff;outline-offset:2px}
+#quit-screen{z-index:8;background:#030511ee}
+.quit-title{margin:0;font-size:clamp(24px,4vw,44px);color:#ffd574;letter-spacing:.08em;text-shadow:0 0 14px #ff9d4f88}
+.quit-text{margin:0;color:#d7e7fa}
+@media(max-width:650px){.hud-menu{font-size:.66em;padding:4px 6px;min-width:36px;min-height:34px}.hud-audio .hud-sound,.hud-voice{min-width:38px;padding:4px 5px}}

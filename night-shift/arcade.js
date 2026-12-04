@@ -133,9 +133,10 @@
   }
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape") { escape(); e.preventDefault(); return; }
     if (e.key === "v" || e.key === "V") { toggleVoice(); e.preventDefault(); return; }
     if (e.key === "r" || e.key === "R") { if (NARRATION) NARRATION.replay(); e.preventDefault(); return; }
-    if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.matches(".hud-sound, .hud-voice, .voice-replay, .ending-replay, .ending-stats")) return;
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.matches(".hud-menu, .hud-sound, .hud-voice, .voice-replay, .ending-replay, .ending-stats")) return;
     if (typing && (e.key === "Enter" || e.key === " ")) { typing.finish(); e.preventDefault(); return; }
     if (e.key === "ArrowDown" || e.key === "ArrowRight") { light(lit + 1); beep("move"); e.preventDefault(); }
     else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { light(lit - 1); beep("move"); e.preventDefault(); }
@@ -154,6 +155,36 @@
   // in-game music button in the HUD (operator 2026-12-04), kept in step with the S key and the title toggle
   function hudSound() { const h = $(".hud-sound"); if (!h) return; h.textContent = (PHONE.matches ? "♪ " : "♪ MUSIC ") + (soundOn ? "ON" : "OFF"); h.setAttribute("aria-pressed", String(soundOn)); h.classList.toggle("on", soundOn); }
   { const h = $(".hud-sound"); if (h) { h.addEventListener("click", (e) => { e.stopPropagation(); toggleSound(); h.blur(); }); hudSound(); } }
+
+  // ------------------------------------------------------------------ way back to the menus (operator 2026-12-04)
+  // In play: ☰ MENU / Esc asks before quitting to the title (progress in the stage is lost). On the title: Esc or
+  // ARCADE MENU goes back to the arcade's game launcher (Night Shift is served at /arcade/night-shift/).
+  const ARCADE_MENU = "../";
+  let quitSaved = null;
+  function askQuit() {
+    if ($("#hud").hidden || !$("#vs-screen").hidden || !$("#quit-screen").hidden) return;
+    cancelVoice(); if (typing) typing.finish();
+    quitSaved = { buttons, lit };
+    $("#quit-screen").hidden = false;
+    setButtons($("#quit-actions"), [
+      { key: "1", keyLabel: "ENTER", label: "KEEP PLAYING", act: resumeQuit },
+      { key: "2", label: "QUIT TO TITLE", act: () => { $("#quit-screen").hidden = true; quitSaved = null; attackFx(false); showOutcome(null); title(); } },
+    ]);
+  }
+  function resumeQuit() {
+    $("#quit-screen").hidden = true;
+    if (quitSaved) { buttons = quitSaved.buttons; light(quitSaved.lit); quitSaved = null; }
+  }
+  function escape() {
+    if (!$("#quit-screen").hidden) return resumeQuit();
+    if (!$("#title-screen").hidden) { location.href = ARCADE_MENU; return; }
+    askQuit();
+  }
+  { const m = $(".hud-menu"); if (m) {
+    m.addEventListener("click", (e) => { e.stopPropagation(); m.blur(); askQuit(); });
+    const label = () => { m.textContent = PHONE.matches ? "☰" : "☰ MENU"; m.setAttribute("aria-label", "Menu"); };
+    label(); try { PHONE.addEventListener("change", label); } catch (_) { /* old browsers */ }
+  } }
 
   // ------------------------------------------------------------------ screens
   function only(...ids) {
@@ -224,6 +255,7 @@
       { key: "2", label: "HOW TO PLAY", act: howto },
       { key: "S", label: "SOUND: " + (soundOn ? "ON" : "OFF"), small: true, act: toggleSound },
       { key: "V", label: "VOICE OFF", small: true, cls: "voice-toggle", act: toggleVoice },
+      { key: "3", label: "ARCADE MENU", small: true, act: () => { location.href = ARCADE_MENU; } },
     ]);
   }
   function howto() {
