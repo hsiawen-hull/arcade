@@ -37,7 +37,7 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -63,7 +63,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 12,
-                "shields": -4,
+                "shields": -12,
                 "trust": 0,
                 "boss": 0
               },
@@ -84,7 +84,7 @@
               "tag": "contain",
               "effect": {
                 "threat": -28,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -131,7 +131,7 @@
               "tag": "reset",
               "effect": {
                 "threat": -30,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -172,7 +172,7 @@
               "tag": "monitor",
               "effect": {
                 "threat": 14,
-                "shields": -5,
+                "shields": -15,
                 "trust": 0,
                 "boss": 0
               },
@@ -193,7 +193,7 @@
               "tag": "contain",
               "effect": {
                 "threat": -28,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -219,7 +219,7 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": -5,
+                "shields": -15,
                 "trust": -10,
                 "boss": 0
               },
@@ -240,7 +240,7 @@
               "tag": "investigate",
               "effect": {
                 "threat": -8,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -287,7 +287,7 @@
               "tag": "block",
               "effect": {
                 "threat": -28,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -313,7 +313,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 15,
-                "shields": -5,
+                "shields": -15,
                 "trust": 0,
                 "boss": 0
               },
@@ -334,7 +334,7 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 0,
+                "shields": 3,
                 "trust": 2,
                 "boss": 0
               },
@@ -399,7 +399,7 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -425,7 +425,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 12,
-                "shields": -4,
+                "shields": -12,
                 "trust": 0,
                 "boss": 0
               },
@@ -446,7 +446,7 @@
               "tag": "block",
               "effect": {
                 "threat": -28,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -493,7 +493,7 @@
               "tag": "investigate",
               "effect": {
                 "threat": -8,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -540,7 +540,7 @@
               "tag": "reset",
               "effect": {
                 "threat": -30,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -581,7 +581,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 15,
-                "shields": -5,
+                "shields": -15,
                 "trust": 0,
                 "boss": 0
               },
@@ -602,7 +602,7 @@
               "tag": "contain",
               "effect": {
                 "threat": -28,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -649,7 +649,7 @@
               "tag": "patch",
               "effect": {
                 "threat": -28,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -696,7 +696,7 @@
               "tag": "communicate",
               "effect": {
                 "threat": -20,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -761,7 +761,7 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -787,7 +787,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 14,
-                "shields": -4,
+                "shields": -12,
                 "trust": 0,
                 "boss": 0
               },
@@ -808,7 +808,7 @@
               "tag": "reset",
               "effect": {
                 "threat": -30,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -849,7 +849,7 @@
               "tag": "monitor",
               "effect": {
                 "threat": 12,
-                "shields": -5,
+                "shields": -15,
                 "trust": 0,
                 "boss": 0
               },
@@ -870,7 +870,7 @@
               "tag": "communicate",
               "effect": {
                 "threat": -26,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -896,7 +896,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 14,
-                "shields": -6,
+                "shields": -18,
                 "trust": 0,
                 "boss": 0
               },
@@ -917,7 +917,7 @@
               "tag": "investigate",
               "effect": {
                 "threat": -8,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -964,7 +964,7 @@
               "tag": "contain",
               "effect": {
                 "threat": -28,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1011,7 +1011,7 @@
               "tag": "isolate",
               "effect": {
                 "threat": -25,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1076,7 +1076,7 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1102,7 +1102,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 14,
-                "shields": -4,
+                "shields": -12,
                 "trust": 0,
                 "boss": 0
               },
@@ -1123,7 +1123,7 @@
               "tag": "isolate",
               "effect": {
                 "threat": -30,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1150,7 +1150,7 @@
               "tag": "contain",
               "effect": {
                 "threat": -10,
-                "shields": -6,
+                "shields": -18,
                 "trust": -6,
                 "boss": 0
               },
@@ -1172,7 +1172,7 @@
               "tag": "isolate",
               "effect": {
                 "threat": -28,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1219,7 +1219,7 @@
               "tag": "investigate",
               "effect": {
                 "threat": -8,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1266,7 +1266,7 @@
               "tag": "reset",
               "effect": {
                 "threat": -28,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1313,7 +1313,7 @@
               "tag": "escalate",
               "effect": {
                 "threat": -22,
-                "shields": 0,
+                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1384,7 +1384,7 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -25,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -10
                 },
@@ -1431,7 +1431,7 @@
                 "tag": "isolate",
                 "effect": {
                   "threat": -25,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -10
                 },
@@ -1491,7 +1491,7 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -9
                 },
@@ -1517,7 +1517,7 @@
                 "tag": "block",
                 "effect": {
                   "threat": 0,
-                  "shields": -6,
+                  "shields": -18,
                   "trust": -9,
                   "boss": 0
                 },
@@ -1538,7 +1538,7 @@
                 "tag": "monitor",
                 "effect": {
                   "threat": -25,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -10
                 },
@@ -1608,7 +1608,7 @@
                 "tag": "patch",
                 "effect": {
                   "threat": -26,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1668,7 +1668,7 @@
                 "tag": "reset",
                 "effect": {
                   "threat": -28,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1730,7 +1730,7 @@
                 "tag": "contain",
                 "effect": {
                   "threat": -26,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1769,7 +1769,7 @@
                 "tag": "monitor",
                 "effect": {
                   "threat": 12,
-                  "shields": -6,
+                  "shields": -18,
                   "trust": 0,
                   "boss": 0
                 },
@@ -1790,7 +1790,7 @@
                 "tag": "block",
                 "effect": {
                   "threat": -26,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1829,7 +1829,7 @@
                 "tag": "block",
                 "effect": {
                   "threat": -10,
-                  "shields": -8,
+                  "shields": -24,
                   "trust": -14,
                   "boss": -2
                 },
@@ -1860,7 +1860,7 @@
                 "tag": "contain",
                 "effect": {
                   "threat": -28,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1920,7 +1920,7 @@
                 "tag": "isolate",
                 "effect": {
                   "threat": -28,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1980,7 +1980,7 @@
                 "tag": "escalate",
                 "effect": {
                   "threat": -26,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -2006,7 +2006,7 @@
                 "tag": "ignore",
                 "effect": {
                   "threat": 15,
-                  "shields": -6,
+                  "shields": -18,
                   "trust": 0,
                   "boss": 0
                 },
@@ -2027,7 +2027,7 @@
                 "tag": "contain",
                 "effect": {
                   "threat": -28,
-                  "shields": 0,
+                  "shields": 3,
                   "trust": 3,
                   "boss": -13
                 },
@@ -2066,7 +2066,7 @@
                 "tag": "ignore",
                 "effect": {
                   "threat": 18,
-                  "shields": -8,
+                  "shields": -24,
                   "trust": 0,
                   "boss": 0
                 },

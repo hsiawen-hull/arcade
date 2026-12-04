@@ -23,6 +23,15 @@
   let soundOn = store.get("sound", false), actx = null, currentTrack = "title";
   const MUSIC = () => window.NightShiftMusic;
   function music(track) { try { if (MUSIC()) MUSIC().play(track); } catch (e) { /* no music: carry on */ } }
+  // Sound remembered as ON from an earlier visit: browsers only allow audio after a user gesture, so start the
+  // music on the first key press / tap (capture phase, so it runs before an S toggle on the same key).
+  function wakeSound() {
+    document.removeEventListener("keydown", wakeSound, true); document.removeEventListener("pointerdown", wakeSound, true);
+    if (!soundOn) return;
+    try { if (MUSIC()) MUSIC().enable(true); } catch (e) { /* ignore */ }
+    music(currentTrack);
+  }
+  document.addEventListener("keydown", wakeSound, true); document.addEventListener("pointerdown", wakeSound, true);
   function beep(kind) {
     if (!soundOn) return;
     if (MUSIC()) { try { MUSIC().sfx(kind); return; } catch (e) { /* fall back to the beeps */ } }
@@ -95,7 +104,11 @@
     try { if (MUSIC()) MUSIC().enable(soundOn); } catch (e) { /* ignore */ }
     if (soundOn) music(currentTrack); beep("pick");
     const b = buttons.find(x => x.dataset.key === "S"); if (b) b.querySelector(".label").textContent = "SOUND: " + (soundOn ? "ON" : "OFF");
+    hudSound();
   }
+  // in-game music button in the HUD (operator 2026-12-04), kept in step with the S key and the title toggle
+  function hudSound() { const h = $(".hud-sound"); if (!h) return; h.textContent = "♪ MUSIC " + (soundOn ? "ON" : "OFF"); h.setAttribute("aria-pressed", String(soundOn)); h.classList.toggle("on", soundOn); }
+  { const h = $(".hud-sound"); if (h) { h.addEventListener("click", (e) => { e.stopPropagation(); toggleSound(); h.blur(); }); hudSound(); } }
 
   // ------------------------------------------------------------------ screens
   function only(...ids) {
