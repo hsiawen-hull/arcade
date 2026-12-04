@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="data-root" content="/dfir-case-game/">
+<meta name="night-shift" content="../night-shift/">
+<title>Case Terminal</title>
+<link rel="stylesheet" href="game.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="term" role="application" aria-label="Case terminal">
+  <header id="top"><span id="crumb">HARBORVIEW SOC · CASE TERMINAL</span><span id="status"></span></header>
+  <main id="screen" aria-live="polite"></main>
+  <footer id="keys"></footer>
+</div>
+<noscript><p class="nojs">This game needs JavaScript. The tickets themselves are plain files in this repository's
+<code>tickets/</code> folder.</p></noscript>
+<script src="game.js"></script>
+</body>
+</html>

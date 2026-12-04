@@ -1,16 +1,23 @@
-# Harborview: Night Shift
+# Harborview Arcade
 
-**▶ Play: [hsiawen-hull.github.io/arcade](https://hsiawen-hull.github.io/arcade/)**
+**▶ Launch: [hsiawen-hull.github.io/arcade](https://hsiawen-hull.github.io/arcade/)**
 
-A retro arcade defence game for people starting out in cyber security. The attacks are live and you're the night
-shift: each turn, pick your move on the big lit buttons, see what happened and why, and take on the final boss, an
-AI attack console that adapts to everything you do. About 25 minutes; works on a phone; no sign-up.
+Two security games for people starting out in cyber security. Both run in your browser, on a computer or a phone, with
+no install and no sign-up.
 
-Everything in it is invented: the organisation, the people and the attacks. It runs entirely in your browser,
-sends nothing anywhere, and keeps no data except the sound setting.
+| Game | What it is | Launch |
+|---|---|---|
+| **Night Shift** | A retro arcade defence game. The attacks are live and you're the night shift: each turn, pick your move on the big lit buttons, see what happened and why, and take on the final boss, an AI attack console that adapts to everything you do. About 25 minutes. | [▶ Play Night Shift](https://hsiawen-hull.github.io/arcade/night-shift/) |
+| **Case Terminal** | Investigation practice. Fifteen tickets from the same fictional organisation: pull the logs, filter the rows, pin the evidence, make your call, then read the debrief. | [▶ Open the Case Terminal](https://hsiawen-hull.github.io/arcade/case-terminal/) |
 
-For hands-on investigation practice with the same fictional organisation, see
-[dfir-case-game](https://github.com/hsiawen-hull/dfir-case-game).
+**Controls:** arrow keys to choose, Enter to select, Esc to go back, or just tap and click.
+
+Everything here is invented: the organisation, the people and the attacks. The games run entirely in your browser,
+send nothing anywhere, and keep your progress only in your own browser.
+
+The Case Terminal's tickets, logs and debriefs live in
+[dfir-case-game](https://github.com/hsiawen-hull/dfir-case-game), which also explains how to work them by hand or
+with an AI agent.
 
 ## License
 

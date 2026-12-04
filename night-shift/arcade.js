@@ -20,9 +20,12 @@
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
   // ------------------------------------------------------------------ sound (generated, off by default)
-  let soundOn = store.get("sound", false), actx = null;
+  let soundOn = store.get("sound", false), actx = null, currentTrack = "title";
+  const MUSIC = () => window.NightShiftMusic;
+  function music(track) { try { if (MUSIC()) MUSIC().play(track); } catch (e) { /* no music: carry on */ } }
   function beep(kind) {
     if (!soundOn) return;
+    if (MUSIC()) { try { MUSIC().sfx(kind); return; } catch (e) { /* fall back to the beeps */ } }
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       const notes = { move: [[660, .04]], pick: [[440, .05], [660, .05]], good: [[523, .07], [659, .07], [784, .12]],
@@ -88,13 +91,48 @@
     else if (e.key === "s" || e.key === "S") toggleSound();
   });
   function toggleSound() {
-    soundOn = !soundOn; store.set("sound", soundOn); beep("pick");
+    soundOn = !soundOn; store.set("sound", soundOn);
+    try { if (MUSIC()) MUSIC().enable(soundOn); } catch (e) { /* ignore */ }
+    if (soundOn) music(currentTrack); beep("pick");
     const b = buttons.find(x => x.dataset.key === "S"); if (b) b.querySelector(".label").textContent = "SOUND: " + (soundOn ? "ON" : "OFF");
   }
 
   // ------------------------------------------------------------------ screens
   function only(...ids) {
-    for (const id of ["title-screen", "hud", "stage", "ending-screen"]) $("#" + id).hidden = !ids.includes(id);
+    for (const id of ["title-screen", "vs-screen", "hud", "stage", "ending-screen"]) $("#" + id).hidden = !ids.includes(id);
+  }
+  function setTrack(name) { currentTrack = name; if (soundOn) music(name); }
+  // ---------------------------------------------------------------- animation hooks (styled and animated in arcade.css)
+  const ANIMS = ["anim-attack", "anim-counter", "anim-block", "anim-hit", "anim-breach", "anim-ko"];
+  function animate(cls, pop, ms) {
+    const vp = $(".viewport"), pt = $(".pop-text");
+    vp.classList.remove(...ANIMS); void vp.offsetWidth;   // restart the animation if it's the same one again
+    vp.classList.add(cls);
+    if (pop) { pt.textContent = pop; pt.classList.remove("pop"); void pt.offsetWidth; pt.classList.add("pop"); }
+    setTimeout(() => { vp.classList.remove(cls); pt.classList.remove("pop"); }, ms || 1100);
+  }
+  function meterFx(before) {
+    for (const [name, now] of [["shields", S.shields], ["trust", S.trust], ["threat", S.threat]]) {
+      const m = $(`.meter[data-meter=${name}]`); if (!m || before[name] === now) continue;
+      const worse = name === "threat" ? now > before[name] : now < before[name];
+      m.classList.remove("hit", "gain"); void m.offsetWidth; m.classList.add(worse ? "hit" : "gain");
+      setTimeout(() => m.classList.remove("hit", "gain"), 700);
+    }
+  }
+  const snap = () => ({ shields: S.shields, trust: S.trust, threat: S.threat });
+  function vs(attacker, name, stageTitle, then) {
+    const scr = $("#vs-screen");
+    scr.querySelector(".right .vs-portrait").src = `art/portrait-${attacker}.svg`;
+    scr.querySelector(".right .vs-portrait").alt = name;
+    scr.querySelector(".right .vs-name").textContent = name;
+    scr.querySelector(".vs-stage").textContent = stageTitle;
+    only("vs-screen"); scr.classList.remove("go"); void scr.offsetWidth; scr.classList.add("go");
+    beep(attacker === "boss" ? "boss" : "pick");
+    let done = false;
+    const go = () => { if (done) return; done = true; document.removeEventListener("keydown", skip, true); scr.removeEventListener("click", go); then(); };
+    const skip = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); go(); } };
+    document.addEventListener("keydown", skip, true); scr.addEventListener("click", go);
+    setTimeout(go, reduced ? 600 : 2200);
   }
   function hud() {
     const set = (name, v) => {
@@ -120,7 +158,7 @@
   const block = () => S.inBoss ? phase() : stage();
 
   function title() {
-    body.classList.remove("glitch");
+    body.classList.remove("glitch"); setTrack("title");
     only("title-screen");
     setButtons($("#title-actions"), [
       { key: "1", keyLabel: "ENTER", label: "PRESS START", act: start },
@@ -164,16 +202,23 @@
     S.inBoss = false; S.threat = 0; S.lastTag = null;
     const st = stage();
     S.checkpoint = { shields: S.shields, trust: S.trust, best: S.best, ok: S.ok, bad: S.bad, breaches: S.breaches, stage: S.stage };
-    setScene(st.attacker, `${st.name} · ${st.title}`);
-    attackFx(false);
-    lines("SYSTEM", st.intro || [], () => playTurn(st.turns[0].id), "FIGHT");
+    const names = { phisher: "THE PHISHER", guesser: "THE GUESSER", thief: "THE THIEF", intruder: "THE INTRUDER" };
+    setTrack("stage");
+    vs(st.attacker, names[st.attacker] || "THE ATTACKER", `${st.name} · ${st.title}`, () => {
+      setScene(st.attacker, `${st.name} · ${st.title}`);
+      attackFx(false);
+      lines("SYSTEM", st.intro || [], () => playTurn(st.turns[0].id), "FIGHT");
+    });
   }
   function beginBoss() {
     S.inBoss = true; S.phase = 0; S.boss = 100; S.threat = 0; S.lastTag = null;
     S.checkpoint = { shields: S.shields, trust: S.trust, best: S.best, ok: S.ok, bad: S.bad, breaches: S.breaches, boss: true };
-    setScene("boss", "FINAL STAGE · " + STORY.boss.name);
-    body.classList.add("glitch"); beep("boss");
-    lines(STORY.boss.name, STORY.boss.intro || [], beginPhase, "FIGHT");
+    setTrack("boss");
+    vs("boss", STORY.boss.name, "FINAL STAGE", () => {
+      setScene("boss", "FINAL STAGE · " + STORY.boss.name);
+      body.classList.add("glitch"); beep("boss");
+      lines(STORY.boss.name, STORY.boss.intro || [], beginPhase, "FIGHT");
+    });
   }
   function beginPhase() {
     const ph = phase(); hud();
@@ -185,18 +230,27 @@
     const t = turnById(id); S.turn = t;
     // the attacker moves first
     S.threat = clamp(S.threat + (t.push || 0), 0, 100);
-    attackFx(true); hud();
+    const before = snap(); attackFx(true); hud(); meterFx(before);
+    animate("anim-attack", null, 900);
     if (S.inBoss) { flash("glitch", 600); }
     showOutcome(null);
     const speaker = S.inBoss ? STORY.boss.name : "INCOMING";
     say(speaker, t.event, t.seen);
     offerChoices(t);
   }
+  function shuffled(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
   function offerChoices(t) {
-    setButtons($("#actions"), t.choices.map((c, i) => ({ key: String(i + 1), label: c.label, act: () => choose(t, c) })));
+    // the best answer must not sit in the same slot every time: new order every turn
+    setButtons($("#actions"), shuffled(t.choices).map((c, i) => ({ key: String(i + 1), label: c.label, act: () => choose(t, c) })));
   }
   function breach(then) {
-    S.shields = clamp(S.shields - 25, 0, 100); S.threat = 60; S.breaches += 1; hud();
+    const before = snap();
+    S.shields = clamp(S.shields - 25, 0, 100); S.threat = 60; S.breaches += 1; hud(); meterFx(before);
+    animate("anim-breach", "BREACH!", 1300);
     beep("breach"); flash("shake", 500); flash("flash-bad", 500);
     showOutcome({ cls: "bad", title: "BREACH!", text: "The attack got through. Shields take a hit.", why: "When the threat bar fills up, the attacker breaks in. Bring it down with good calls.",
       cont: then });
@@ -209,13 +263,16 @@
       taunt = "Predictable.";
     }
     S.lastTag = c.tag || null;
+    const before = snap();
     S.threat = clamp(S.threat + e.threat, 0, 100);
     S.shields = clamp(S.shields + e.shields, 0, 100);
     S.trust = clamp(S.trust + e.trust, 0, 100);
     if (S.inBoss) S.boss = clamp(S.boss + e.boss, 0, 100);
     S[c.quality === "best" ? "best" : c.quality === "ok" ? "ok" : "bad"] += 1;
-    attackFx(false); hud();
+    attackFx(false); hud(); meterFx(before);
     const q = c.quality === "best" ? "good" : c.quality === "ok" ? "ok" : "bad";
+    animate(q === "good" ? "anim-counter" : q === "ok" ? "anim-block" : "anim-hit",
+      taunt ? "PREDICTABLE" : q === "good" ? "GOOD CALL!" : q === "ok" ? "BLOCKED" : "OUCH!");
     beep(q); flash(q === "bad" ? "flash-bad" : "flash-good"); if (q === "bad") flash("shake", 400);
     const next = () => {
       if (S.threat >= 100) return breach(() => afterChecks(t, c));
@@ -252,6 +309,7 @@
   }
   function bossDown() {
     body.classList.remove("glitch"); attackFx(false); beep("win");
+    animate("anim-ko", "SYSTEM DOWN", 2000);
     lines(STORY.boss.name, STORY.boss.defeat || [], () => ending("win"), "DAWN");
   }
   function lose(why) {
@@ -271,7 +329,7 @@
   }
 
   function ending(kind) {
-    only("ending-screen");
+    only("ending-screen"); setTrack(kind === "win" ? "win" : "lose");
     const scr = $("#ending-screen");
     scr.className = "overlay " + (kind === "win" ? "win" : "lose");
     scr.querySelector(".ending-title").textContent = kind === "win" ? "SHIFT SURVIVED" : kind === "lose_trust" ? "RELIEVED OF DUTY"
