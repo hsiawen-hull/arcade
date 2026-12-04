@@ -28,7 +28,7 @@
 
   <header id="hud" hidden>
     <div class="stage-label"></div>
-    <button class="hud-sound" type="button" aria-pressed="false">♪ MUSIC OFF</button>
+    <div class="hud-audio"><button class="hud-sound" type="button" aria-pressed="false">♪ MUSIC OFF</button><button class="hud-voice" type="button" aria-pressed="false">🗣 VOICE OFF</button></div>
     <div class="meter" data-meter="shields"><span class="meter-label">SHIELDS</span><span class="meter-bar"><span class="meter-fill"></span></span><span class="meter-value"></span></div>
     <div class="meter" data-meter="trust"><span class="meter-label">TRUST</span><span class="meter-bar"><span class="meter-fill"></span></span><span class="meter-value"></span></div>
     <div class="meter" data-meter="threat"><span class="meter-label">THREAT</span><span class="meter-bar"><span class="meter-fill"></span></span><span class="meter-value"></span></div>
@@ -47,6 +47,7 @@
       <div class="line"></div>
       <div class="seen" hidden></div>
     </div>
+    <button class="voice-replay" type="button" title="Replay the current narration">↻ REPLAY VOICE</button>
     <div class="actions" id="actions"></div>
     <div class="outcome" hidden>
       <div class="outcome-title"></div>
@@ -61,11 +62,13 @@
     <div class="ending-text"></div>
     <dl class="stats"></dl>
     <div class="actions" id="ending-actions"></div>
+    <div class="ending-voice-controls"><button class="ending-replay" type="button">REPLAY ENDING</button><button class="ending-stats" type="button">READ STATS</button><button class="hud-voice ending-voice" type="button" aria-pressed="false">VOICE OFF</button></div>
   </section>
 
 </div>
 <noscript><p class="nojs">This game needs JavaScript.</p></noscript>
 <script src="music.js"></script>
+<script src="narration.js"></script>
 <script src="arcade.js"></script>
 </body>
 </html>

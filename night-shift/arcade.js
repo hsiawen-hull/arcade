@@ -49,6 +49,46 @@
     } catch (e) { /* no audio: carry on */ }
   }
 
+  // phones get short HUD audio labels (♪ ON / 🗣 ON) so both buttons fit
+  const PHONE = window.matchMedia ? window.matchMedia("(max-width:650px)") : { matches: false };
+  // Narration is independent of music and never starts before a gesture.
+  const NARRATION = window.NightShiftNarration;
+  let voiceOn = store.get("voice", false) === true;
+  const narrate = text => { try { if (NARRATION) NARRATION.speak(text); } catch (_) {} };
+  const cancelVoice = () => { try { if (NARRATION) NARRATION.cancel(); } catch (_) {} };
+  function voiceUI() {
+    const available = !!(NARRATION && NARRATION.available());
+    for (const b of document.querySelectorAll(".hud-voice, .voice-toggle")) {
+      b.disabled = !available;
+      b.title = available ? "Toggle local narration (V)" : "Narration unavailable: no local English voice found";
+      b.setAttribute("aria-pressed", String(voiceOn && available));
+      b.classList.toggle("on", voiceOn && available);
+      const label = b.querySelector(".label");
+      const short = PHONE.matches && b.classList.contains("hud-voice") && !b.classList.contains("ending-voice");
+      (label || b).textContent = (short ? "🗣 " : "VOICE ") + (available ? (voiceOn ? "ON" : "OFF") : "N/A");
+    }
+    const r = $(".voice-replay"); if (r) r.hidden = !(voiceOn && available);  // only offer replay when narration is on
+  }
+  function toggleVoice() {
+    if (!NARRATION) return;
+    NARRATION.activate();
+    if (!NARRATION.available()) { voiceUI(); return; }
+    voiceOn = !voiceOn; store.set("voice", voiceOn); NARRATION.enable(voiceOn);
+    if (voiceOn) NARRATION.replay();
+    voiceUI();
+  }
+  if (NARRATION) {
+    NARRATION.enable(voiceOn);
+    document.addEventListener("pointerdown", () => NARRATION.activate(), true);
+    document.addEventListener("keydown", () => NARRATION.activate(), true);
+    window.addEventListener("nightshiftvoices", voiceUI);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) cancelVoice(); });
+  }
+  document.querySelectorAll(".hud-voice").forEach(b => b.addEventListener("click", toggleVoice));
+  $(".voice-replay").addEventListener("click", () => { if (NARRATION) NARRATION.replay(); });
+  voiceUI();
+  try { PHONE.addEventListener("change", () => { voiceUI(); hudSound(); }); } catch (_) { /* old browsers */ }
+
   // ------------------------------------------------------------------ effects
   function flash(cls, ms) { if (reduced) return; body.classList.add(cls); setTimeout(() => body.classList.remove(cls), ms || 450); }
   function attackFx(on) {
@@ -81,17 +121,21 @@
       b._act = s.act;
       return b;
     });
-    light(0);
+    light(0); voiceUI();
   }
   function light(i) { if (!buttons.length) return; lit = clamp(i, 0, buttons.length - 1); buttons.forEach((b, n) => b.classList.toggle("lit", n === lit)); }
   function press(i) {
     const b = buttons[i]; if (!b || b.disabled) return;
     if (typing) { typing.finish(); return; }
+    cancelVoice();
     b.classList.add("pressed"); beep("pick");
     setTimeout(() => { b.classList.remove("pressed"); if (b._act) b._act(); }, reduced ? 0 : 120);
   }
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "v" || e.key === "V") { toggleVoice(); e.preventDefault(); return; }
+    if (e.key === "r" || e.key === "R") { if (NARRATION) NARRATION.replay(); e.preventDefault(); return; }
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.matches(".hud-sound, .hud-voice, .voice-replay, .ending-replay, .ending-stats")) return;
     if (typing && (e.key === "Enter" || e.key === " ")) { typing.finish(); e.preventDefault(); return; }
     if (e.key === "ArrowDown" || e.key === "ArrowRight") { light(lit + 1); beep("move"); e.preventDefault(); }
     else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { light(lit - 1); beep("move"); e.preventDefault(); }
@@ -100,6 +144,7 @@
     else if (e.key === "s" || e.key === "S") toggleSound();
   });
   function toggleSound() {
+    cancelVoice();
     soundOn = !soundOn; store.set("sound", soundOn);
     try { if (MUSIC()) MUSIC().enable(soundOn); } catch (e) { /* ignore */ }
     if (soundOn) music(currentTrack); beep("pick");
@@ -107,7 +152,7 @@
     hudSound();
   }
   // in-game music button in the HUD (operator 2026-12-04), kept in step with the S key and the title toggle
-  function hudSound() { const h = $(".hud-sound"); if (!h) return; h.textContent = "♪ MUSIC " + (soundOn ? "ON" : "OFF"); h.setAttribute("aria-pressed", String(soundOn)); h.classList.toggle("on", soundOn); }
+  function hudSound() { const h = $(".hud-sound"); if (!h) return; h.textContent = (PHONE.matches ? "♪ " : "♪ MUSIC ") + (soundOn ? "ON" : "OFF"); h.setAttribute("aria-pressed", String(soundOn)); h.classList.toggle("on", soundOn); }
   { const h = $(".hud-sound"); if (h) { h.addEventListener("click", (e) => { e.stopPropagation(); toggleSound(); h.blur(); }); hudSound(); } }
 
   // ------------------------------------------------------------------ screens
@@ -139,10 +184,10 @@
     scr.querySelector(".right .vs-portrait").alt = name;
     scr.querySelector(".right .vs-name").textContent = name;
     scr.querySelector(".vs-stage").textContent = stageTitle;
-    only("vs-screen"); scr.classList.remove("go"); void scr.offsetWidth; scr.classList.add("go");
+    only("vs-screen"); narrate(stageTitle + ". Versus " + name); scr.classList.remove("go"); void scr.offsetWidth; scr.classList.add("go");
     beep(attacker === "boss" ? "boss" : "pick");
     let done = false;
-    const go = () => { if (done) return; done = true; document.removeEventListener("keydown", skip, true); scr.removeEventListener("click", go); then(); };
+    const go = () => { if (done) return; done = true; document.removeEventListener("keydown", skip, true); scr.removeEventListener("click", go); cancelVoice(); then(); };
     const skip = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); go(); } };
     document.addEventListener("keydown", skip, true); scr.addEventListener("click", go);
     setTimeout(go, reduced ? 600 : 2200);
@@ -171,12 +216,14 @@
   const block = () => S.inBoss ? phase() : stage();
 
   function title() {
+    if (NARRATION) NARRATION.clear();
     body.classList.remove("glitch"); setTrack("title");
     only("title-screen");
     setButtons($("#title-actions"), [
       { key: "1", keyLabel: "ENTER", label: "PRESS START", act: start },
       { key: "2", label: "HOW TO PLAY", act: howto },
       { key: "S", label: "SOUND: " + (soundOn ? "ON" : "OFF"), small: true, act: toggleSound },
+      { key: "V", label: "VOICE OFF", small: true, cls: "voice-toggle", act: toggleVoice },
     ]);
   }
   function howto() {
@@ -201,6 +248,7 @@
     $(".dialogue .speaker").textContent = speaker;
     const s = $(".dialogue .seen"); s.hidden = !seen; s.textContent = seen || "";
     typeInto($(".dialogue .line"), text);
+    narrate([text, seen].filter(Boolean).join(". "));
   }
   function setScene(attacker, label) {
     only("hud", "stage");
@@ -269,6 +317,7 @@
       cont: then });
   }
   function choose(t, c) {
+    cancelVoice();
     const e = Object.assign({ threat: 0, shields: 0, trust: 0, boss: 0 }, c.effect || {});
     let taunt = "";
     if (S.inBoss && c.tag && c.tag === S.lastTag) {
@@ -338,7 +387,8 @@
     box.querySelector(".outcome-title").textContent = o.title;
     box.querySelector(".outcome-text").textContent = o.text;
     box.querySelector(".why").textContent = o.why || "";
-    setButtons($("#outcome-actions"), [{ key: "1", keyLabel: "ENTER", label: "CONTINUE", cls: "continue", act: () => { box.hidden = true; o.cont(); } }]);
+    narrate([o.title, o.text, o.why].filter(Boolean).join(". "));
+    setButtons($("#outcome-actions"), [{ key: "1", keyLabel: "ENTER", label: "CONTINUE", cls: "continue", act: () => { cancelVoice(); box.hidden = true; o.cont(); } }]);
   }
 
   function ending(kind) {
@@ -359,14 +409,19 @@
     const dl = scr.querySelector(".stats"); dl.replaceChildren();
     for (const [k, v] of [["BEST CALLS", S.best], ["OKAY CALLS", S.ok], ["MISTAKES", S.bad], ["BREACHES", S.breaches], ["SHIELDS LEFT", S.shields], ["TRUST LEFT", S.trust]])
       dl.append(el("dt", "", k), el("dd", "", String(v)));
+    const endingSpeech = [scr.querySelector(".ending-title").textContent, ...Array.from(txt.children, p => p.textContent)].join(". ");
+    narrate(endingSpeech);
     const specs = [];
     if (kind !== "win" && S.checkpoint) specs.push({ key: "1", keyLabel: "ENTER", label: S.checkpoint.boss ? "RETRY THE BOSS" : "RETRY THIS STAGE", act: retry });
     specs.push({ key: String(specs.length + 1), keyLabel: specs.length ? String(specs.length + 1) : "ENTER", label: kind === "win" ? "PLAY AGAIN" : "START OVER", act: start });
     specs.push({ key: String(specs.length + 1), label: "TITLE SCREEN", act: title });
+    scr.querySelector(".ending-replay").onclick = () => narrate(endingSpeech);
+    scr.querySelector(".ending-stats").onclick = () => narrate(Array.from(dl.children).map(x => x.textContent).join(". "));
     setButtons($("#ending-actions"), specs);
     store.set("best", Math.max(store.get("best", 0), kind === "win" ? S.best : 0));
   }
   function retry() {
+    cancelVoice();
     const c = S.checkpoint;
     Object.assign(S, { shields: Math.max(c.shields, 50), trust: Math.max(c.trust, 50), best: c.best, ok: c.ok, bad: c.bad, breaches: c.breaches });
     if (c.boss) beginBoss(); else { S.stage = c.stage; beginStage(); }

@@ -1,7 +1,7 @@
 /* Harborview: Night Shift — original Web Audio arcade score. */
 (() => {
   'use strict';
-  let ctx, master, noiseBuffer, enabled = false, current = null, timer = null;
+  let ctx, master, musicGain, noiseBuffer, enabled = false, current = null, timer = null, ducked = false, duckTimer = null;
   let bus = null, effects = null, step = 0, next = 0, score, variant = '';
   const hz = n => 440 * Math.pow(2, (n - 69) / 12);
   // Each string is one bar of eight eighth notes. -1 is a rest. Every
@@ -72,7 +72,7 @@
     const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * .5), audio.sampleRate);
     const data = buffer.getChannelData(0); let seed = 15485863;
     for (let i=0;i<data.length;i++) { seed=(Math.imul(seed,1664525)+1013904223)|0; data[i]=(seed>>>0)/2147483648-1; }
-    ctx=audio; master=output; noiseBuffer=buffer; return true;
+    ctx=audio; master=output; musicGain=audio.createGain(); musicGain.gain.value=ducked ? .25 : 1; musicGain.connect(master); noiseBuffer=buffer; return true;
   }
   function tone(target, time, frequency, duration, type, volume, endFrequency, attack) {
     const osc=ctx.createOscillator(), gain=ctx.createGain();
@@ -225,7 +225,7 @@
       if(!Object.prototype.hasOwnProperty.call(scores,base)||parts.length>2||(parts.length===2&&(base!=='stage'||!Object.prototype.hasOwnProperty.call(attackers,parts[1])))) return;
       if(current===name) return;
       stop();current=name;score=scores[base];variant=parts[1]||'';
-      bus=ctx.createGain();bus.gain.setValueAtTime(0,ctx.currentTime);bus.gain.linearRampToValueAtTime(1,ctx.currentTime+.10);bus.connect(master);
+      bus=ctx.createGain();bus.gain.setValueAtTime(0,ctx.currentTime);bus.gain.linearRampToValueAtTime(1,ctx.currentTime+.10);bus.connect(musicGain);
       effects=makeEffects();step=0;next=ctx.currentTime+.04;schedule();timer=setInterval(schedule,50);
     } catch (_) { stop(); }
   }
@@ -239,5 +239,16 @@
       if(name==='bad'||name==='breach'||name==='boss')noise(master,now,.1,.08,1200);
     } catch (_) {}
   }
-  window.NightShiftMusic={enable,play,stop,sfx};
+  function duck(on) {
+    try {
+      ducked=!!on; clearTimeout(duckTimer); duckTimer=null;
+      if(musicGain&&ctx) {
+        const gain=musicGain.gain, at=ctx.currentTime;
+        gain.cancelScheduledValues(at); gain.setValueAtTime(gain.value,at);
+        gain.linearRampToValueAtTime(ducked ? .25 : 1,at+.12);
+      }
+      if(ducked) duckTimer=setTimeout(()=>duck(false),120000);
+    } catch (_) { ducked=false; }
+  }
+  window.NightShiftMusic={enable,play,stop,sfx,duck};
 })();
