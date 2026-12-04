@@ -203,7 +203,7 @@
     const st = stage();
     S.checkpoint = { shields: S.shields, trust: S.trust, best: S.best, ok: S.ok, bad: S.bad, breaches: S.breaches, stage: S.stage };
     const names = { phisher: "THE PHISHER", guesser: "THE GUESSER", thief: "THE THIEF", intruder: "THE INTRUDER" };
-    setTrack("stage");
+    setTrack(names[st.attacker] ? "stage:" + st.attacker : "stage");
     vs(st.attacker, names[st.attacker] || "THE ATTACKER", `${st.name} · ${st.title}`, () => {
       setScene(st.attacker, `${st.name} · ${st.title}`);
       attackFx(false);
