@@ -1,15 +1,17 @@
 {
   "title": "HARBORVIEW: NIGHT SHIFT",
   "start": {
-    "shields": 100,
     "trust": 100
+  },
+  "rules": {
+    "breach_trust": 15,
+    "breach_threat": 60
   },
   "howto": [
     "You are the night-shift defender at Harborview Institute.",
     "Each turn an attacker moves. Pick one action with keys 1-4 or a tap.",
-    "SHIELDS: how intact the systems are. Hit 0 and the network falls.",
-    "TRUST: how much people trust you. Over-blocking and panic cost trust. Hit 0 and you're off the shift.",
-    "THREAT: how far the current attack has got. At 100 it breaks through and SHIELDS take a hit.",
+    "TRUST: how much people trust you. Over-blocking costs trust, and so do attacks you let through. Hit 0 and you're off the shift.",
+    "THREAT: how far the current attack has got. At 100 it breaks through: a BREACH costs you TRUST.",
     "Check before you act. Not everything that looks scary is an attack.",
     "The boss learns. Use the same kind of move twice in a row and it works half as well."
   ],
@@ -37,7 +39,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -50,7 +51,6 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": 0,
                 "trust": -11,
                 "boss": 0
               },
@@ -63,8 +63,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 12,
-                "shields": -12,
-                "trust": 0,
+                "trust": -4,
                 "boss": 0
               },
               "result": "The emails sit there. Two people have already clicked.",
@@ -84,7 +83,6 @@
               "tag": "contain",
               "effect": {
                 "threat": -28,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -97,7 +95,6 @@
               "tag": "communicate",
               "effect": {
                 "threat": -15,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -110,7 +107,6 @@
               "tag": "block",
               "effect": {
                 "threat": -8,
-                "shields": 0,
                 "trust": -10,
                 "boss": 0
               },
@@ -131,7 +127,6 @@
               "tag": "reset",
               "effect": {
                 "threat": -30,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -145,7 +140,6 @@
               "tag": "reset",
               "effect": {
                 "threat": -14,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -158,7 +152,6 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": 0,
                 "trust": -14,
                 "boss": 0
               },
@@ -172,8 +165,7 @@
               "tag": "monitor",
               "effect": {
                 "threat": 14,
-                "shields": -15,
-                "trust": 0,
+                "trust": -5,
                 "boss": 0
               },
               "result": "You watch. So does the attacker, from inside Marcus's mailbox.",
@@ -193,7 +185,6 @@
               "tag": "contain",
               "effect": {
                 "threat": -28,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -206,7 +197,6 @@
               "tag": "contain",
               "effect": {
                 "threat": -18,
-                "shields": 0,
                 "trust": -3,
                 "boss": 0
               },
@@ -219,8 +209,7 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": -15,
-                "trust": -10,
+                "trust": -15,
                 "boss": 0
               },
               "result": "The rule is gone, along with nine years of Marcus's email and the evidence.",
@@ -240,7 +229,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -8,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -253,7 +241,6 @@
               "tag": "block",
               "effect": {
                 "threat": 0,
-                "shields": 0,
                 "trust": -14,
                 "boss": 0
               },
@@ -266,7 +253,6 @@
               "tag": "reset",
               "effect": {
                 "threat": 0,
-                "shields": 0,
                 "trust": -9,
                 "boss": 0
               },
@@ -287,7 +273,6 @@
               "tag": "block",
               "effect": {
                 "threat": -28,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -300,7 +285,6 @@
               "tag": "escalate",
               "effect": {
                 "threat": -15,
-                "shields": -2,
                 "trust": 0,
                 "boss": 0
               },
@@ -313,8 +297,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 15,
-                "shields": -15,
-                "trust": 0,
+                "trust": -5,
                 "boss": 0
               },
               "result": "The second wave sits in inboxes all night.",
@@ -334,7 +317,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 3,
                 "trust": 2,
                 "boss": 0
               },
@@ -347,7 +329,6 @@
               "tag": "reset",
               "effect": {
                 "threat": -18,
-                "shields": 0,
                 "trust": -2,
                 "boss": 0
               },
@@ -360,7 +341,6 @@
               "tag": "communicate",
               "effect": {
                 "threat": 0,
-                "shields": 0,
                 "trust": -11,
                 "boss": 0
               },
@@ -399,7 +379,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -412,7 +391,6 @@
               "tag": "block",
               "effect": {
                 "threat": -8,
-                "shields": 0,
                 "trust": -12,
                 "boss": 0
               },
@@ -425,8 +403,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 12,
-                "shields": -12,
-                "trust": 0,
+                "trust": -4,
                 "boss": 0
               },
               "result": "The guessing carries on, account after account.",
@@ -446,7 +423,6 @@
               "tag": "block",
               "effect": {
                 "threat": -28,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -459,7 +435,6 @@
               "tag": "monitor",
               "effect": {
                 "threat": -14,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -472,7 +447,6 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": 0,
                 "trust": -12,
                 "boss": 0
               },
@@ -493,7 +467,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -8,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -506,7 +479,6 @@
               "tag": "escalate",
               "effect": {
                 "threat": 8,
-                "shields": 0,
                 "trust": -9,
                 "boss": 0
               },
@@ -519,7 +491,6 @@
               "tag": "block",
               "effect": {
                 "threat": 0,
-                "shields": 0,
                 "trust": -14,
                 "boss": 0
               },
@@ -540,7 +511,6 @@
               "tag": "reset",
               "effect": {
                 "threat": -30,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -554,7 +524,6 @@
               "tag": "block",
               "effect": {
                 "threat": -14,
-                "shields": -4,
                 "trust": 0,
                 "boss": 0
               },
@@ -567,7 +536,6 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": 0,
                 "trust": -9,
                 "boss": 0
               },
@@ -581,8 +549,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 15,
-                "shields": -15,
-                "trust": 0,
+                "trust": -5,
                 "boss": 0
               },
               "result": "Morning is six hours away. The intruder has all night.",
@@ -602,7 +569,6 @@
               "tag": "contain",
               "effect": {
                 "threat": -28,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -615,7 +581,6 @@
               "tag": "communicate",
               "effect": {
                 "threat": -15,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -628,7 +593,6 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": 0,
                 "trust": -11,
                 "boss": 0
               },
@@ -649,7 +613,6 @@
               "tag": "patch",
               "effect": {
                 "threat": -28,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -662,7 +625,6 @@
               "tag": "block",
               "effect": {
                 "threat": -12,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -675,7 +637,6 @@
               "tag": "block",
               "effect": {
                 "threat": -8,
-                "shields": 0,
                 "trust": -12,
                 "boss": 0
               },
@@ -696,7 +657,6 @@
               "tag": "communicate",
               "effect": {
                 "threat": -20,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -709,7 +669,6 @@
               "tag": "escalate",
               "effect": {
                 "threat": -14,
-                "shields": 0,
                 "trust": 0,
                 "boss": 0
               },
@@ -722,7 +681,6 @@
               "tag": "ignore",
               "effect": {
                 "threat": 10,
-                "shields": 0,
                 "trust": -6,
                 "boss": 0
               },
@@ -761,7 +719,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -774,7 +731,6 @@
               "tag": "reset",
               "effect": {
                 "threat": -10,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -787,8 +743,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 14,
-                "shields": -12,
-                "trust": 0,
+                "trust": -4,
                 "boss": 0
               },
               "result": "The overseas session settles in and opens Dana's mail.",
@@ -808,7 +763,6 @@
               "tag": "reset",
               "effect": {
                 "threat": -30,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -822,7 +776,6 @@
               "tag": "block",
               "effect": {
                 "threat": -14,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -835,7 +788,6 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": 0,
                 "trust": -14,
                 "boss": 0
               },
@@ -849,8 +801,7 @@
               "tag": "monitor",
               "effect": {
                 "threat": 12,
-                "shields": -15,
-                "trust": 0,
+                "trust": -5,
                 "boss": 0
               },
               "result": "You watch it find a supplier's invoice and hit reply.",
@@ -870,7 +821,6 @@
               "tag": "communicate",
               "effect": {
                 "threat": -26,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -883,7 +833,6 @@
               "tag": "contain",
               "effect": {
                 "threat": -12,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -896,8 +845,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 14,
-                "shields": -18,
-                "trust": 0,
+                "trust": -6,
                 "boss": 0
               },
               "result": "Next week a payment goes to the wrong bank account.",
@@ -917,7 +865,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -8,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -930,7 +877,6 @@
               "tag": "reset",
               "effect": {
                 "threat": 0,
-                "shields": 0,
                 "trust": -10,
                 "boss": 0
               },
@@ -943,7 +889,6 @@
               "tag": "isolate",
               "effect": {
                 "threat": 0,
-                "shields": 0,
                 "trust": -12,
                 "boss": 0
               },
@@ -964,7 +909,6 @@
               "tag": "contain",
               "effect": {
                 "threat": -28,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -977,7 +921,6 @@
               "tag": "reset",
               "effect": {
                 "threat": -12,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -990,7 +933,6 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": 0,
                 "trust": -12,
                 "boss": 0
               },
@@ -1011,7 +953,6 @@
               "tag": "isolate",
               "effect": {
                 "threat": -25,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1024,7 +965,6 @@
               "tag": "escalate",
               "effect": {
                 "threat": -16,
-                "shields": 0,
                 "trust": 0,
                 "boss": 0
               },
@@ -1037,7 +977,6 @@
               "tag": "isolate",
               "effect": {
                 "threat": -10,
-                "shields": 0,
                 "trust": -12,
                 "boss": 0
               },
@@ -1076,7 +1015,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -25,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1089,7 +1027,6 @@
               "tag": "block",
               "effect": {
                 "threat": -10,
-                "shields": 0,
                 "trust": -14,
                 "boss": 0
               },
@@ -1102,8 +1039,7 @@
               "tag": "ignore",
               "effect": {
                 "threat": 14,
-                "shields": -12,
-                "trust": 0,
+                "trust": -4,
                 "boss": 0
               },
               "result": "One of those 'CVs' is about to be opened by the server.",
@@ -1123,7 +1059,6 @@
               "tag": "isolate",
               "effect": {
                 "threat": -30,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1137,7 +1072,6 @@
               "tag": "contain",
               "effect": {
                 "threat": -12,
-                "shields": -4,
                 "trust": 0,
                 "boss": 0
               },
@@ -1150,8 +1084,7 @@
               "tag": "contain",
               "effect": {
                 "threat": -10,
-                "shields": -18,
-                "trust": -6,
+                "trust": -12,
                 "boss": 0
               },
               "result": "The server is clean, and so is every clue about how far they got.",
@@ -1172,7 +1105,6 @@
               "tag": "isolate",
               "effect": {
                 "threat": -28,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1185,7 +1117,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -14,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -1198,7 +1129,6 @@
               "tag": "isolate",
               "effect": {
                 "threat": -12,
-                "shields": 0,
                 "trust": -15,
                 "boss": 0
               },
@@ -1219,7 +1149,6 @@
               "tag": "investigate",
               "effect": {
                 "threat": -8,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1232,7 +1161,6 @@
               "tag": "block",
               "effect": {
                 "threat": 0,
-                "shields": 0,
                 "trust": -11,
                 "boss": 0
               },
@@ -1245,7 +1173,6 @@
               "tag": "ignore",
               "effect": {
                 "threat": 8,
-                "shields": 0,
                 "trust": 0,
                 "boss": 0
               },
@@ -1266,7 +1193,6 @@
               "tag": "reset",
               "effect": {
                 "threat": -28,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1279,7 +1205,6 @@
               "tag": "monitor",
               "effect": {
                 "threat": -12,
-                "shields": -3,
                 "trust": 0,
                 "boss": 0
               },
@@ -1292,7 +1217,6 @@
               "tag": "isolate",
               "effect": {
                 "threat": -8,
-                "shields": 0,
                 "trust": -12,
                 "boss": 0
               },
@@ -1313,7 +1237,6 @@
               "tag": "escalate",
               "effect": {
                 "threat": -22,
-                "shields": 3,
                 "trust": 3,
                 "boss": 0
               },
@@ -1326,7 +1249,6 @@
               "tag": "patch",
               "effect": {
                 "threat": -16,
-                "shields": 0,
                 "trust": -3,
                 "boss": 0
               },
@@ -1339,7 +1261,6 @@
               "tag": "communicate",
               "effect": {
                 "threat": 6,
-                "shields": 0,
                 "trust": -10,
                 "boss": 0
               },
@@ -1384,7 +1305,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -25,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -10
                 },
@@ -1397,7 +1317,6 @@
                 "tag": "escalate",
                 "effect": {
                   "threat": -15,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -11
                 },
@@ -1410,7 +1329,6 @@
                 "tag": "block",
                 "effect": {
                   "threat": -8,
-                  "shields": 0,
                   "trust": -11,
                   "boss": -2
                 },
@@ -1431,7 +1349,6 @@
                 "tag": "isolate",
                 "effect": {
                   "threat": -25,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -10
                 },
@@ -1444,7 +1361,6 @@
                 "tag": "patch",
                 "effect": {
                   "threat": -15,
-                  "shields": -2,
                   "trust": 0,
                   "boss": -11
                 },
@@ -1457,7 +1373,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -9
                 },
@@ -1470,7 +1385,6 @@
                 "tag": "isolate",
                 "effect": {
                   "threat": -10,
-                  "shields": 0,
                   "trust": -15,
                   "boss": -2
                 },
@@ -1491,7 +1405,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -9
                 },
@@ -1504,7 +1417,6 @@
                 "tag": "monitor",
                 "effect": {
                   "threat": -8,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -10
                 },
@@ -1517,8 +1429,7 @@
                 "tag": "block",
                 "effect": {
                   "threat": 0,
-                  "shields": -18,
-                  "trust": -9,
+                  "trust": -15,
                   "boss": 0
                 },
                 "result": "Tonight's backup dies halfway. If the worst happens, there's nothing fresh to restore.",
@@ -1538,7 +1449,6 @@
                 "tag": "monitor",
                 "effect": {
                   "threat": -25,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -10
                 },
@@ -1551,7 +1461,6 @@
                 "tag": "block",
                 "effect": {
                   "threat": -14,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -10
                 },
@@ -1564,7 +1473,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -9
                 },
@@ -1577,7 +1485,6 @@
                 "tag": "isolate",
                 "effect": {
                   "threat": -15,
-                  "shields": 0,
                   "trust": -16,
                   "boss": -3
                 },
@@ -1608,7 +1515,6 @@
                 "tag": "patch",
                 "effect": {
                   "threat": -26,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1621,7 +1527,6 @@
                 "tag": "contain",
                 "effect": {
                   "threat": -15,
-                  "shields": 0,
                   "trust": -3,
                   "boss": -12
                 },
@@ -1634,7 +1539,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -9
                 },
@@ -1647,7 +1551,6 @@
                 "tag": "block",
                 "effect": {
                   "threat": -10,
-                  "shields": 0,
                   "trust": -12,
                   "boss": -3
                 },
@@ -1668,7 +1571,6 @@
                 "tag": "reset",
                 "effect": {
                   "threat": -28,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1682,7 +1584,6 @@
                 "tag": "communicate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -11
                 },
@@ -1695,7 +1596,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -8
                 },
@@ -1708,7 +1608,6 @@
                 "tag": "block",
                 "effect": {
                   "threat": -10,
-                  "shields": 0,
                   "trust": -14,
                   "boss": -3
                 },
@@ -1730,7 +1629,6 @@
                 "tag": "contain",
                 "effect": {
                   "threat": -26,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1743,7 +1641,6 @@
                 "tag": "escalate",
                 "effect": {
                   "threat": -14,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -12
                 },
@@ -1756,7 +1653,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -8
                 },
@@ -1769,8 +1665,7 @@
                 "tag": "monitor",
                 "effect": {
                   "threat": 12,
-                  "shields": -18,
-                  "trust": 0,
+                  "trust": -6,
                   "boss": 0
                 },
                 "result": "You watch it open folder after folder.",
@@ -1790,7 +1685,6 @@
                 "tag": "block",
                 "effect": {
                   "threat": -26,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1803,7 +1697,6 @@
                 "tag": "monitor",
                 "effect": {
                   "threat": -14,
-                  "shields": -2,
                   "trust": 0,
                   "boss": -11
                 },
@@ -1816,7 +1709,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -8
                 },
@@ -1829,8 +1721,7 @@
                 "tag": "block",
                 "effect": {
                   "threat": -10,
-                  "shields": -24,
-                  "trust": -14,
+                  "trust": -22,
                   "boss": -2
                 },
                 "result": "The share is gone, along with everyone's coursework and records.",
@@ -1860,7 +1751,6 @@
                 "tag": "contain",
                 "effect": {
                   "threat": -28,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1873,7 +1763,6 @@
                 "tag": "reset",
                 "effect": {
                   "threat": -15,
-                  "shields": 0,
                   "trust": -2,
                   "boss": -12
                 },
@@ -1886,7 +1775,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -9
                 },
@@ -1899,7 +1787,6 @@
                 "tag": "isolate",
                 "effect": {
                   "threat": -10,
-                  "shields": 0,
                   "trust": -15,
                   "boss": -3
                 },
@@ -1920,7 +1807,6 @@
                 "tag": "isolate",
                 "effect": {
                   "threat": -28,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1933,7 +1819,6 @@
                 "tag": "block",
                 "effect": {
                   "threat": -15,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -12
                 },
@@ -1946,7 +1831,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -9
                 },
@@ -1959,7 +1843,6 @@
                 "tag": "isolate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": -16,
                   "boss": -3
                 },
@@ -1980,7 +1863,6 @@
                 "tag": "escalate",
                 "effect": {
                   "threat": -26,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -12
                 },
@@ -1993,7 +1875,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -15,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -11
                 },
@@ -2006,8 +1887,7 @@
                 "tag": "ignore",
                 "effect": {
                   "threat": 15,
-                  "shields": -18,
-                  "trust": 0,
+                  "trust": -6,
                   "boss": 0
                 },
                 "result": "The console goes quiet. So does every real warning.",
@@ -2027,7 +1907,6 @@
                 "tag": "contain",
                 "effect": {
                   "threat": -28,
-                  "shields": 3,
                   "trust": 3,
                   "boss": -13
                 },
@@ -2040,7 +1919,6 @@
                 "tag": "communicate",
                 "effect": {
                   "threat": -15,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -14
                 },
@@ -2053,7 +1931,6 @@
                 "tag": "investigate",
                 "effect": {
                   "threat": -12,
-                  "shields": 0,
                   "trust": 0,
                   "boss": -9
                 },
@@ -2066,8 +1943,7 @@
                 "tag": "ignore",
                 "effect": {
                   "threat": 18,
-                  "shields": -24,
-                  "trust": 0,
+                  "trust": -8,
                   "boss": 0
                 },
                 "result": "It finishes. The note sits on the share.",
@@ -2100,15 +1976,10 @@
       "Staff and learners log on to a working Harborview. Most never knew.",
       "You checked before you acted, cut off only what was hostile, and called for help when it counted."
     ],
-    "lose_shields": [
-      "THE NETWORK FALLS.",
-      "Too many doors stayed open for too long.",
-      "Next time: act faster on what you've confirmed, and don't wait on a stolen account."
-    ],
     "lose_trust": [
       "THEY PULL YOU OFF THE SHIFT.",
-      "Every block hit real people. The organisation stopped trusting the alarms.",
-      "Next time: check first. Not everything that looks like an attack is one."
+      "Attacks got through, and the blocks you threw hit real people. Nobody trusts the night shift now.",
+      "Next time: check first, act fast on what you've confirmed, and only block what's actually bad."
     ]
   }
 }

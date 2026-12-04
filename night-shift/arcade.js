@@ -1,7 +1,7 @@
 /* HARBORVIEW: NIGHT SHIFT. A turn-based arcade defence game.
  *
  * Reads story.json (same folder) and runs it: each turn the attacker moves, you pick an action on a raised button,
- * the game shows what happened and why. Mechanics follow DESIGN.md: SHIELDS, TRUST, THREAT (per stage, breach at 100),
+ * the game shows what happened and why. Mechanics follow DESIGN.md: TRUST, THREAT (per stage, breach at 100 costs TRUST; SHIELDS removed 2026-12-04),
  * the boss's INTEGRITY, and the boss adapting to a repeated move.
  * All story text is inserted as text (textContent), never as HTML. Nothing leaves the browser; sound is generated
  * locally with Web Audio and is off until you turn it on.
@@ -204,6 +204,14 @@
     for (const id of ["title-screen", "vs-screen", "hud", "stage", "ending-screen"]) $("#" + id).hidden = !ids.includes(id);
   }
   function setTrack(name) { currentTrack = name; if (soundOn) music(name); }
+  // Feedback words come from the announcer's manifest so the screen says what the voice says; built-in words if the
+  // manifest isn't available. `reuse` keeps the same pick when the group matches (pop text and card title agree).
+  const FEEDBACK_DEFAULT = { good_call: "GOOD CALL!", blocked: "BLOCKED!", ouch: "OUCH!", breach: "BREACH!", predictable: "PREDICTABLE." };
+  function feedback(group, reuse) {
+    if (reuse && reuse.group === group) return reuse;
+    let c = null; try { c = ANNOUNCER && ANNOUNCER.choose(group); } catch (_) { c = null; }
+    return c && c.text ? { group, id: c.id, text: c.text } : { group, id: group, text: FEEDBACK_DEFAULT[group] || "" };
+  }
   // ---------------------------------------------------------------- animation hooks (styled and animated in arcade.css)
   const ANIMS = ["anim-attack", "anim-counter", "anim-block", "anim-hit", "anim-breach", "anim-ko"];
   function animate(cls, pop, ms) {
@@ -214,14 +222,14 @@
     setTimeout(() => { vp.classList.remove(cls); pt.classList.remove("pop"); }, ms || 1100);
   }
   function meterFx(before) {
-    for (const [name, now] of [["shields", S.shields], ["trust", S.trust], ["threat", S.threat]]) {
+    for (const [name, now] of [["trust", S.trust], ["threat", S.threat]]) {
       const m = $(`.meter[data-meter=${name}]`); if (!m || before[name] === now) continue;
       const worse = name === "threat" ? now > before[name] : now < before[name];
       m.classList.remove("hit", "gain"); void m.offsetWidth; m.classList.add(worse ? "hit" : "gain");
       setTimeout(() => m.classList.remove("hit", "gain"), 700);
     }
   }
-  const snap = () => ({ shields: S.shields, trust: S.trust, threat: S.threat });
+  const snap = () => ({ trust: S.trust, threat: S.threat });
   function vs(attacker, name, stageTitle, then) {
     const scr = $("#vs-screen");
     scr.querySelector(".right .vs-portrait").src = `art/portrait-${attacker}.svg`;
@@ -231,13 +239,15 @@
     only("vs-screen"); narrate(stageTitle + ". Versus " + name); scr.classList.remove("go"); void scr.offsetWidth; scr.classList.add("go");
     beep(attacker === "boss" ? "boss" : "pick");
     const timers = [];
-    callout(attacker === "boss" ? "final_stage" : ["stage_one", "stage_two", "stage_three", "stage_four"][S.stage]);
-    if (!reduced) { timers.push(setTimeout(() => callout(attacker === "boss" ? "sovereign" : attacker), 750)); timers.push(setTimeout(() => callout("fight"), 1400)); }
+    // stage, attacker, FIGHT back to back (no cutting each other off); the screen waits for the chain to finish
+    const stageId = attacker === "boss" ? "final_stage" : ["stage_one", "stage_two", "stage_three", "stage_four"][S.stage];
+    let spoken = 0;
+    try { if (ANNOUNCER) spoken = ANNOUNCER.chain(reduced ? [stageId] : [stageId, attacker === "boss" ? "sovereign" : attacker, "fight"], .08); } catch (_) {}
     let done = false;
     const go = () => { if (done) return; done = true; timers.forEach(clearTimeout); if (ANNOUNCER) ANNOUNCER.cancel(); document.removeEventListener("keydown", skip, true); scr.removeEventListener("click", go); cancelVoice(); then(); };
     const skip = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); go(); } };
     document.addEventListener("keydown", skip, true); scr.addEventListener("click", go);
-    setTimeout(go, reduced ? 600 : 2200);
+    setTimeout(go, reduced ? Math.max(600, spoken * 1000 + 150) : Math.max(2200, spoken * 1000 + 250));
   }
   function hud() {
     const set = (name, v) => {
@@ -246,7 +256,7 @@
       m.querySelector(".meter-value").textContent = String(Math.round(clamp(v, 0, 100)));
       m.classList.toggle("low", name === "threat" ? v >= 70 : v <= 30);
     };
-    set("shields", S.shields); set("trust", S.trust); set("threat", S.threat);
+    set("trust", S.trust); set("threat", S.threat);
     const bb = $(".boss-bar"); bb.hidden = !S.inBoss;
     if (S.inBoss) {
       bb.querySelector(".boss-name").textContent = STORY.boss.name;
@@ -256,7 +266,7 @@
   }
 
   let STORY = null, S = null;
-  function fresh() { return { shields: STORY.start.shields, trust: STORY.start.trust, threat: 0, boss: 100, stage: 0, phase: 0, turn: null,
+  function fresh() { return { trust: STORY.start.trust, threat: 0, boss: 100, stage: 0, phase: 0, turn: null,
     inBoss: false, lastTag: null, best: 0, ok: 0, bad: 0, breaches: 0, checkpoint: null }; }
   const stage = () => STORY.stages[S.stage];
   const phase = () => STORY.boss.phases[S.phase];
@@ -312,7 +322,7 @@
   function beginStage() {
     S.inBoss = false; S.threat = 0; S.lastTag = null;
     const st = stage();
-    S.checkpoint = { shields: S.shields, trust: S.trust, best: S.best, ok: S.ok, bad: S.bad, breaches: S.breaches, stage: S.stage };
+    S.checkpoint = { trust: S.trust, best: S.best, ok: S.ok, bad: S.bad, breaches: S.breaches, stage: S.stage };
     const names = { phisher: "THE PHISHER", guesser: "THE GUESSER", thief: "THE THIEF", intruder: "THE INTRUDER" };
     setTrack(names[st.attacker] ? "stage:" + st.attacker : "stage");
     vs(st.attacker, names[st.attacker] || "THE ATTACKER", `${st.name} · ${st.title}`, () => {
@@ -323,7 +333,7 @@
   }
   function beginBoss() {
     S.inBoss = true; S.phase = 0; S.boss = 100; S.threat = 0; S.lastTag = null;
-    S.checkpoint = { shields: S.shields, trust: S.trust, best: S.best, ok: S.ok, bad: S.bad, breaches: S.breaches, boss: true };
+    S.checkpoint = { trust: S.trust, best: S.best, ok: S.ok, bad: S.bad, breaches: S.breaches, boss: true };
     setTrack("boss");
     vs("boss", STORY.boss.name, "FINAL STAGE", () => {
       setScene("boss", "FINAL STAGE · " + STORY.boss.name);
@@ -361,15 +371,16 @@
   }
   function breach(then) {
     const before = snap();
-    S.shields = clamp(S.shields - 25, 0, 100); S.threat = 60; S.breaches += 1; hud(); meterFx(before);
-    callout("breach"); animate("anim-breach", "BREACH!", 1300);
+    const rules = STORY.rules || {};
+    S.trust = clamp(S.trust - (rules.breach_trust ?? 15), 0, 100); S.threat = rules.breach_threat ?? 60; S.breaches += 1; hud(); meterFx(before);
+    const br = feedback("breach"); callout(br.id); animate("anim-breach", br.text, 1300);
     beep("breach"); flash("shake", 500); flash("flash-bad", 500);
-    showOutcome({ cls: "bad", title: "BREACH!", text: "The attack got through. Shields take a hit.", why: "When the threat bar fills up, the attacker breaks in. Bring it down with good calls.",
+    showOutcome({ cls: "bad", title: br.text, text: "The attack got through, and people noticed. You lose TRUST.", why: "When the threat bar fills up, the attacker breaks in. Bring it down with good calls.",
       cont: then });
   }
   function choose(t, c) {
     cancelVoice();
-    const e = Object.assign({ threat: 0, shields: 0, trust: 0, boss: 0 }, c.effect || {});
+    const e = Object.assign({ threat: 0, trust: 0, boss: 0 }, c.effect || {});
     let taunt = "";
     if (S.inBoss && c.tag && c.tag === S.lastTag) {
       for (const k of Object.keys(e)) e[k] = e[k] < 0 ? Math.ceil(e[k] / 2) : Math.floor(e[k] / 2);
@@ -378,25 +389,25 @@
     S.lastTag = c.tag || null;
     const before = snap();
     S.threat = clamp(S.threat + e.threat, 0, 100);
-    S.shields = clamp(S.shields + e.shields, 0, 100);
     S.trust = clamp(S.trust + e.trust, 0, 100);
     if (S.inBoss) S.boss = clamp(S.boss + e.boss, 0, 100);
     S[c.quality === "best" ? "best" : c.quality === "ok" ? "ok" : "bad"] += 1;
     attackFx(false); hud(); meterFx(before);
     const q = c.quality === "best" ? "good" : c.quality === "ok" ? "ok" : "bad";
-    animate(q === "good" ? "anim-counter" : q === "ok" ? "anim-block" : "anim-hit",
-      taunt ? "PREDICTABLE" : q === "good" ? "GOOD CALL!" : q === "ok" ? "BLOCKED" : "OUCH!");
-    callout(taunt ? "predictable" : q === "good" ? "good_call" : q === "ok" ? "blocked" : "ouch");
+    // the on-screen words are the announcer's words (operator 2026-12-04): pick the variant once, show it, say it
+    const fb = feedback(taunt ? "predictable" : q === "good" ? "good_call" : q === "ok" ? "blocked" : "ouch");
+    const verdict = taunt ? fb : q === "good" ? feedback("good_call", fb) : q === "ok" ? feedback("blocked", fb) : feedback("ouch", fb);
+    animate(q === "good" ? "anim-counter" : q === "ok" ? "anim-block" : "anim-hit", fb.text);
+    callout(fb.id);
     beep(q); flash(q === "bad" ? "flash-bad" : "flash-good"); if (q === "bad") flash("shake", 400);
     const next = () => {
       if (S.threat >= 100) return breach(() => afterChecks(t, c));
       afterChecks(t, c);
     };
-    showOutcome({ cls: q, title: q === "good" ? "GOOD CALL" : q === "ok" ? "IT'LL DO" : "OUCH",
-      text: (taunt ? STORY.boss.name + ": " + taunt + " " : "") + (c.result || ""), why: c.why ? "WHY: " + c.why : "", cont: next });
+    showOutcome({ cls: q, title: verdict.text,
+      text: (taunt ? STORY.boss.name + ": " + fb.text + " " : "") + (c.result || ""), why: c.why ? "WHY: " + c.why : "", cont: next });
   }
   function afterChecks(t, c) {
-    if (S.shields <= 0) return lose("shields");
     if (S.trust <= 0) return lose("trust");
     if (S.inBoss && S.boss <= 0) return bossDown();
     advance(t, c);
@@ -429,7 +440,7 @@
   }
   function lose(why) {
     attackFx(false); body.classList.remove("glitch");
-    ending(why === "trust" ? "lose_trust" : "lose_shields");
+    ending("lose_trust");
   }
 
   function showOutcome(o) {
@@ -445,7 +456,7 @@
   }
 
   function ending(kind) {
-    callout({win:"shift_survived", lose_trust:"relieved", escaped:"escaped", lose_shields:"network_falls"}[kind]);
+    callout({win:"shift_survived", lose_trust:"relieved", escaped:"escaped"}[kind]);
     only("ending-screen"); setTrack(kind === "win" ? "win" : "lose");
     const scr = $("#ending-screen");
     scr.className = "overlay " + (kind === "win" ? "win" : "lose");
@@ -461,7 +472,7 @@
       for (const st of STORY.stages) if (st.lesson) txt.append(el("p", "lesson", "· " + st.lesson));
     }
     const dl = scr.querySelector(".stats"); dl.replaceChildren();
-    for (const [k, v] of [["BEST CALLS", S.best], ["OKAY CALLS", S.ok], ["MISTAKES", S.bad], ["BREACHES", S.breaches], ["SHIELDS LEFT", S.shields], ["TRUST LEFT", S.trust]])
+    for (const [k, v] of [["BEST CALLS", S.best], ["OKAY CALLS", S.ok], ["MISTAKES", S.bad], ["BREACHES", S.breaches], ["TRUST LEFT", S.trust]])
       dl.append(el("dt", "", k), el("dd", "", String(v)));
     const endingSpeech = [scr.querySelector(".ending-title").textContent, ...Array.from(txt.children, p => p.textContent)].join(". ");
     narrate(endingSpeech);
@@ -477,7 +488,7 @@
   function retry() {
     cancelVoice();
     const c = S.checkpoint;
-    Object.assign(S, { shields: Math.max(c.shields, 50), trust: Math.max(c.trust, 50), best: c.best, ok: c.ok, bad: c.bad, breaches: c.breaches });
+    Object.assign(S, { trust: Math.max(c.trust, 50), best: c.best, ok: c.ok, bad: c.bad, breaches: c.breaches });
     if (c.boss) beginBoss(); else { S.stage = c.stage; beginStage(); }
   }
 

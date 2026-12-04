@@ -3,277 +3,277 @@
     "file": "voice/stage_one.mp3",
     "duration": 1.007,
     "text": "STAGE ONE",
-    "sha256": "1e05252c37b762eb09cc5b5a4cf2cf102d720956dc44c7b4bd96c2092bdd6d7f"
+    "sha256": "897a51a0fe0a0063b92c743ae0dbfd4399b790249e70797adffe12ba39c4169d"
   },
   "stage_two": {
     "file": "voice/stage_two.mp3",
     "duration": 0.963,
     "text": "STAGE TWO",
-    "sha256": "9c798b7137beae5fd3eac650e7544b7b36678386de25aa190b606c816ee23a01"
+    "sha256": "9d8df558cd7417bfb964cb90b78798a414ab856d9f891e359653768a4fc0b6ab"
   },
   "stage_three": {
     "file": "voice/stage_three.mp3",
     "duration": 1.059,
     "text": "STAGE THREE",
-    "sha256": "1d1b2402202113590b4ca5eeff220ff5fa2a598a32aecfa00f6cfbd32dd51818"
+    "sha256": "2550c3055c75f5667f705fd92d0c5b6c8a219d3b579d6c3a95390abfc22ba65a"
   },
   "stage_four": {
     "file": "voice/stage_four.mp3",
     "duration": 0.993,
     "text": "STAGE FOUR",
-    "sha256": "711960f3c790cb41b06a9ee972fe46620db3bd6a36976abf7d304972c8162a41"
+    "sha256": "3063e8d71b5832d74544a06fb92687d1e2744306b5726dc0e78fa5dfe6c85ec3"
   },
   "final_stage": {
     "file": "voice/final_stage.mp3",
     "duration": 1.055,
     "text": "FINAL STAGE",
-    "sha256": "90ff5e0b94ceab5522e601b349e5f3354d0e6d750daa050834e80ba6b4eae848"
+    "sha256": "359830aa6c8d4f5c2a79f8991e58c700c683ddee34fddf02862b95294abc5b7d"
   },
   "phisher": {
     "file": "voice/phisher.mp3",
     "duration": 0.807,
     "text": "THE PHISHER",
-    "sha256": "7f9f326ac67fe1c6c963a38f0c733b565adb3f09dafe412f3049760ca8f3ebbf"
+    "sha256": "0c6d40cd91906b7d8fc6f7f0e5439438369a4926c37f7b5fff4ea4c04e6e9f15"
   },
   "guesser": {
     "file": "voice/guesser.mp3",
     "duration": 0.807,
     "text": "THE GUESSER",
-    "sha256": "38b045abcd9b4029422aba400b086c4e79ffba6e30c86655854f69fe308f33a5"
+    "sha256": "77c3a743afede013b86560892d868332b45c927044241ba51fc95455376dbe84"
   },
   "thief": {
     "file": "voice/thief.mp3",
     "duration": 0.713,
     "text": "THE THIEF",
-    "sha256": "e5918612731bf3cf6c0f1313f1e7f90b80d1ab072b8b1f2b9c564b6aa7772efa"
+    "sha256": "3a11d0fbcf89d7a23113824f25c25de7cdcbba5b66fbb6afbba1695820e749be"
   },
   "intruder": {
     "file": "voice/intruder.mp3",
     "duration": 0.907,
     "text": "THE INTRUDER",
-    "sha256": "fc99cc8be66af0c2a428493a3e4777e52bff9f57d00ad9d9c90b918b640988d1"
+    "sha256": "e357dc19aec69f625c9a9a76aca8ccd819b9ef2d8f3c63678945279393fc2705"
   },
   "sovereign": {
     "file": "voice/sovereign.mp3",
     "duration": 1.057,
     "text": "NULL SOVEREIGN",
-    "sha256": "eaf5c0a14b9dd88b1c899914ae807df2983650897783882f4e385b8e11c465aa"
+    "sha256": "3f24fc2f4ff4e7adb01eeecc0987fe547f01132c14a143d5343b29da5cc44d37"
   },
   "fight": {
     "file": "voice/fight.mp3",
     "duration": 0.653,
     "text": "FIGHT!",
-    "sha256": "05192ebccb61ace32718588cdb768b51d7302692a6cf092e54d799e4adab8666"
+    "sha256": "20aa3448b40d87aedb9d573a3c20c4468ac802ccfaf6b43d7a48c12c83174266"
   },
   "good_call": {
     "file": "voice/good_call.mp3",
     "duration": 0.857,
     "text": "GOOD CALL!",
-    "sha256": "5a80d74633bafa4d24bd77faf9f7c70021e414955a1f10f870cc23e6a42cb77f"
+    "sha256": "b324baf247e9abc81b7e3f226ba73bb7ede1f10a5153de5dc20f020d708c9372"
   },
   "blocked": {
     "file": "voice/blocked.mp3",
     "duration": 0.742,
     "text": "BLOCKED!",
-    "sha256": "178f2bdb9f80b6b2bda82f5c4f25ef5c3611d052583d9992b93ba5d7d2bb2f84"
+    "sha256": "f0b97674457c2c0b76f38f71a53f3623b230aca30ec13afa817b2fe5884ce6bb"
   },
   "ouch": {
     "file": "voice/ouch.mp3",
     "duration": 0.649,
     "text": "OUCH!",
-    "sha256": "897ce5850f81e2f7c39f2145cd164712df48ab3c87304be9bf26cec5032e52eb"
+    "sha256": "3358e11094c713a2a12d2b81ed538663633593546b6fc7cbd0fbfd2354f6caf5"
   },
   "breach": {
     "file": "voice/breach.mp3",
     "duration": 0.723,
     "text": "BREACH!",
-    "sha256": "928ef99c01e31c3524ab00472b84de2d2aee1020b5525b1ed51cef3d4f889795"
+    "sha256": "fec3a5626e56f9116fd055c6b879ced72bb6464c832cd9abc6da8c4b65179572"
   },
   "predictable": {
     "file": "voice/predictable.mp3",
     "duration": 0.816,
     "text": "PREDICTABLE.",
-    "sha256": "fde30c83f3cc6052d79e23acefe209cd9f872086b40f8ab75f282bbefa62d61b"
+    "sha256": "5ede41ba635b54c521176fc7c9b7812ac18a2f6b05cd0895027665aed522d8ee"
   },
   "system_down": {
     "file": "voice/system_down.mp3",
     "duration": 1.07,
     "text": "SYSTEM DOWN",
-    "sha256": "c486013d771f6478cce41b0318fe952456585b0d45f8089c53bd8fabb22bb3fb"
+    "sha256": "f9d0e5b6040aacb1086525d1c48cdb71e35540dbbedec1da993c05f402cef0ba"
   },
   "phase_scan": {
     "file": "voice/phase_scan.mp3",
     "duration": 1.324,
     "text": "PHASE ONE: SCAN",
-    "sha256": "3fa98aafd5078f74288847951c0b51f592d0e89a5868e685acf28e98a3e9bbdc"
+    "sha256": "ac4e2f3ed20b9f4d892e9a2aad822d45e6279dfdd292f6557041433bcdc11b55"
   },
   "phase_breach": {
     "file": "voice/phase_breach.mp3",
     "duration": 1.4,
     "text": "PHASE TWO: BREACH",
-    "sha256": "65ff6cf4f526dfaa99df32b477c37b88cdc945565d20a03c6b117d7572fa1e2a"
+    "sha256": "f6a61e681e26e8095f0aeb3b5be5db5ef7f7e81482e584b6f14c8e4d6ed5bed4"
   },
   "phase_hold": {
     "file": "voice/phase_hold.mp3",
     "duration": 1.395,
     "text": "PHASE THREE: HOLD",
-    "sha256": "4bf89a41b003c27c0b34ee878aebd4a06a6292a0ff54b4d5678c774f594274bc"
+    "sha256": "c8a1f3e061129da3a3e900fa38a4453ea4df2e80d0e7d1b09fdd476a9f9e9e1d"
   },
   "shift_survived": {
     "file": "voice/shift_survived.mp3",
     "duration": 1.138,
     "text": "SHIFT SURVIVED!",
-    "sha256": "4d0a951d252b02f006bbec7c299e8a0f72c861ef0ee667e71a245df2d65dcae1"
+    "sha256": "8d2454581395f287150a1b6d5065605d57981e840237bb73759b50a0393d684c"
   },
   "relieved": {
     "file": "voice/relieved.mp3",
     "duration": 1.213,
     "text": "RELIEVED OF DUTY",
-    "sha256": "48674d695abbe64aba0c6cf79bdf24fdabd3c20ec556a02e00329dd004a09a17"
+    "sha256": "2f8f252b9b65e66a065a81b2ba73079f9b7d73f8beabc990f5b8135e4e364699"
   },
   "network_falls": {
     "file": "voice/network_falls.mp3",
     "duration": 1.184,
     "text": "THE NETWORK FALLS",
-    "sha256": "8e9da19fecf3d7b51d7a10fa54e33088c70ffca99fe50eeb807c952642845d86"
+    "sha256": "065bd0c94eafdd10c93b34e6d2a63f6a9584de8eea63f78e02eeaf89ac06710a"
   },
   "escaped": {
     "file": "voice/escaped.mp3",
     "duration": 0.964,
     "text": "IT GOT AWAY",
-    "sha256": "50d3d0fa73b09f1da2a14e292b236f74fffba3cbad17a83242fb923de7ceb643"
+    "sha256": "8fa51310900fc4e39f5f4829477bb9e6f9c092dc4072261ce108a5c3452cc1ad"
   },
   "game_over": {
     "file": "voice/game_over.mp3",
     "duration": 0.897,
     "text": "GAME OVER",
-    "sha256": "2d5b1d5eae992623084ed7c469e8c52832a73c59b257e243d30f602a754e3186"
+    "sha256": "b055a1a3c2d38238d2ecdbb08ce04b925ded7a7b5342bf9c7f2424c01748c8e5"
   },
   "press_start": {
     "file": "voice/press_start.mp3",
     "duration": 0.863,
     "text": "PRESS START",
-    "sha256": "967150896b539b065d0209bc97918f2c632a82a711fc43b31403bdeae109aab5"
+    "sha256": "6c1b1ceb30e6b7e401f8ce490002a479de8bf07beb608d526817b79d9f31879e"
   },
   "warning": {
     "file": "voice/warning.mp3",
     "duration": 0.732,
     "text": "WARNING!",
-    "sha256": "9b5bfb4ba2221431421da9b0259a8d34e3051b545cca26cf70ee50a3acf13571"
+    "sha256": "a6195530221f72cff40eb1e587b851c6cc03b9eb27508aebbe088da2600a032c"
   },
   "good_call_2": {
     "file": "voice/good_call_2.mp3",
     "duration": 0.978,
     "text": "NICE READ!",
-    "sha256": "29378cf88e86d5801ec72b76fb816c05d7bbd19487c2f008cf4db641dd0d8abf"
+    "sha256": "4835350212f330e9effc0d8c3c7b6935a3dc6c7780dc272eaf5d281c20132fd8"
   },
   "good_call_3": {
     "file": "voice/good_call_3.mp3",
     "duration": 0.99,
     "text": "LOCKED DOWN!",
-    "sha256": "dfaa75bd6b04e2c0e2c02f34ec948de6e270da9ad93ab9f5a564e0c3d5c5287d"
+    "sha256": "a2d7ea7d847b8c7256f96e6611ccb33a378bb384e44070d5d82f69696272d19d"
   },
   "good_call_4": {
     "file": "voice/good_call_4.mp3",
     "duration": 1.122,
     "text": "CLEAN DEFENCE!",
-    "sha256": "02864af899da3146d84e5f5157e4fd95e79f8a2c20e780a78f2f061a322ac055"
+    "sha256": "ae27bfce003bb172a37748875abb79fb71c4a42da7a4d9fe362f21e1ecf3499f"
   },
   "good_call_5": {
     "file": "voice/good_call_5.mp3",
     "duration": 1.319,
     "text": "SHUT IT DOWN!",
-    "sha256": "da0c482e81d873b2d7d9e099e9a6f2f5384dda9f7fe9bd034ad2d2b7da3f453b"
+    "sha256": "7fa8a5877c6360dd57710f39c2ad08208c8294e20908bc700ba45ba1d0656ddd"
   },
   "good_call_6": {
     "file": "voice/good_call_6.mp3",
     "duration": 0.952,
     "text": "SHARP MOVE!",
-    "sha256": "5714bcb32d7694aafe967edd7ef37c5ec47e57779a510e2862bc6bb51d2f7272"
+    "sha256": "191ac046edc8f872839bb49ad17fb4c0199a1c595c457f209fcce716c18643ac"
   },
   "good_call_7": {
     "file": "voice/good_call_7.mp3",
     "duration": 0.829,
     "text": "EXCELLENT!",
-    "sha256": "66d6c3043a797f6f6f377d9092e7af7d0b9b974257afd5dcf0404585b3575bc1"
+    "sha256": "ed89a2c1b8d49fe81897e8163c93ae064a9c195e967c9db9736aed7f18371024"
   },
   "blocked_2": {
     "file": "voice/blocked_2.mp3",
     "duration": 1.036,
     "text": "HELD THE LINE!",
-    "sha256": "9cf25e7c2c1515d76aff585cf049dbef8544989e5c5a1227432f0ac3f4dd0122"
+    "sha256": "f1dc331039c3b5beac76f69ccd1d58cb554118a32d1f1e42af1fac16d112998d"
   },
   "blocked_3": {
     "file": "voice/blocked_3.mp3",
     "duration": 0.797,
     "text": "IT'LL DO!",
-    "sha256": "3cc3f715b039d5a9d9bf8456d3b1fe531bf412f03bf70a79d8429f42372b5aef"
+    "sha256": "c7403866152776d39fb1eaa1d429b7b331a23795e66e92c2724c747e7968334e"
   },
   "blocked_4": {
     "file": "voice/blocked_4.mp3",
     "duration": 1.032,
     "text": "PARTIAL BLOCK!",
-    "sha256": "0caf7cd9af9a8dd097a4229169fb8d0349c27d9a6df539e2c8b7e11343feba3f"
+    "sha256": "ae775498e39663003b25736192e9d69cedcc19b0742c4350ff8574946b58b1de"
   },
   "ouch_2": {
     "file": "voice/ouch_2.mp3",
     "duration": 0.862,
     "text": "MISREAD!",
-    "sha256": "ceeac60ea73ec490515be0882680065184474b48103fa736d473b933a01a603d"
+    "sha256": "5ee61b079db7fe9e90f87c7c45efdd1c7e4ae7d42b655835323bc39a319ef4ef"
   },
   "ouch_3": {
     "file": "voice/ouch_3.mp3",
     "duration": 0.802,
     "text": "THAT HURT!",
-    "sha256": "86aea0938d6cad133d8dacbfe040389bde3ab3279a734ed43cb065872eb40093"
+    "sha256": "11b197b842a5cf6fe2454fcb895bfa622ba7e186e3fcae17709a576f34e54ab9"
   },
   "ouch_4": {
     "file": "voice/ouch_4.mp3",
     "duration": 0.923,
     "text": "WRONG CALL!",
-    "sha256": "aadd7054dcd1d2d494326f9cbc66156ee5feec0817ad14372e45b5feb37b4025"
+    "sha256": "69869e0a3331f3fe2a056d5836ab29f5438e2241409794a3010d2ccdd6c67842"
   },
   "breach_2": {
     "file": "voice/breach_2.mp3",
     "duration": 0.834,
     "text": "THEY'RE IN!",
-    "sha256": "a7f7a024d4b3109e6d35d53d5878e4e735012d526ff8cd636af67bada7c7e8ca"
+    "sha256": "3c51867169ef971b328b43a3381f12e8808f9c80b51f998aafe6ba84253d2159"
   },
   "breach_3": {
     "file": "voice/breach_3.mp3",
     "duration": 1.24,
     "text": "DEFENCES DOWN!",
-    "sha256": "db42a3eb2ada6d90f16db7444a1c3f3e71294dda68fa9d11fd4637b2917a86ea"
+    "sha256": "9a139f7e9d984698de5e2ee870ccfd2e70f696e26c6db75e2a727ca8f656d9ba"
   },
   "fight_2": {
     "file": "voice/fight_2.mp3",
     "duration": 0.79,
     "text": "DEFEND!",
-    "sha256": "a3e91edf0c2a2b02a674f61c96cb7d0d7b29a5144628e0f8ea3ddab2bbfeb7cc"
+    "sha256": "94d556f80c0378d9547f8b142cd4adbff3fca6823da540e12fb60d335723fbf3"
   },
   "fight_3": {
     "file": "voice/fight_3.mp3",
     "duration": 0.62,
     "text": "GO!",
-    "sha256": "cf0a72c851258581e99ad9e4137c2df35b6ef4b47f4129ebf61fe041263ab50f"
+    "sha256": "45a5959e4adb41e456f56171fda4fffcfef75ec4832ea24223615ff73616b498"
   },
   "predictable_2": {
     "file": "voice/predictable_2.mp3",
     "duration": 1.251,
     "text": "PATTERN DETECTED.",
-    "sha256": "20e46d973fcdf0af14f14332f3587d13fd1d1d16377a76d215d2a1b8811e3c0f"
+    "sha256": "01bb2f3856c10759e4358f068c4ec2045e7b7f0965038a4b1c7c553cdc3f629c"
   },
   "predictable_3": {
     "file": "voice/predictable_3.mp3",
     "duration": 1.007,
     "text": "I HAVE SEEN THIS.",
-    "sha256": "2a481b75e9e2dc2b8c8a6bbe55796b8377773281a5499052ca80a1ac8b0d3a19"
+    "sha256": "8fd0a2e4a24ce29c97a7c95ba38e902ae88cd5fde69555b68f9b03c751fcf7d4"
   },
   "predictable_4": {
     "file": "voice/predictable_4.mp3",
     "duration": 0.752,
     "text": "ADAPTING.",
-    "sha256": "cb0ef3a3509d6a3a0c89d82589aa7d4327a5be4eb36ba7fb84a381565aded60f"
+    "sha256": "a6924986615e03abb57de1d979dd7368b580bf8fb85a4c1513791fdabc85716c"
   },
   "groups": {
     "good_call": [

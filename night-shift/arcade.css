@@ -221,3 +221,7 @@ body.reduced *,body.reduced *:before,body.reduced *:after{animation:none!importa
 .quit-title{margin:0;font-size:clamp(24px,4vw,44px);color:#ffd574;letter-spacing:.08em;text-shadow:0 0 14px #ff9d4f88}
 .quit-text{margin:0;color:#d7e7fa}
 @media(max-width:650px){.hud-menu{font-size:.66em;padding:4px 6px;min-width:36px;min-height:34px}.hud-audio .hud-sound,.hud-voice{min-width:38px;padding:4px 5px}}
+/* SHIELDS removed (operator 2026-12-04): HUD = stage label, TRUST, THREAT, audio/menu buttons */
+#hud{grid-template-columns:minmax(170px,1.4fr) repeat(2,minmax(140px,1fr)) auto}
+.hud-audio{grid-column:4;grid-row:1}
+@media(max-width:650px){#hud{grid-template-columns:1fr 1fr}#hud .stage-label{grid-column:1;grid-row:1}.hud-audio{grid-column:2;grid-row:1;justify-content:end}}
