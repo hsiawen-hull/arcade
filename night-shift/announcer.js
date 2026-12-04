@@ -49,8 +49,8 @@
       await loading;
     } catch (_) {}
   }
-  // announcer level under the music (operator 2026-12-04: voice too loud): clips are mastered near full scale
-  const VOICE_LEVEL = .35; let vg = null;
+  // announcer level under the music (operator 2026-12-04: voice too loud, then still too loud: .35 -> .18): clips are mastered near full scale
+  const VOICE_LEVEL = .18; let vg = null;
   function voiceGain() { if (!vg || vg.context !== ctx) { vg = ctx.createGain(); vg.gain.value = VOICE_LEVEL; vg.connect(ctx.destination); } return vg; }
   function say(id) {
     try {
