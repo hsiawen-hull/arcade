@@ -49,11 +49,14 @@
       await loading;
     } catch (_) {}
   }
+  // announcer level under the music (operator 2026-12-04: voice too loud): clips are mastered near full scale
+  const VOICE_LEVEL = .35; let vg = null;
+  function voiceGain() { if (!vg || vg.context !== ctx) { vg = ctx.createGain(); vg.gain.value = VOICE_LEVEL; vg.connect(ctx.destination); } return vg; }
   function say(id) {
     try {
       cancel(); if (!enabled || document.hidden || !ctx || ctx.state !== 'running') return;
       const selected = pick(id); const buffer = buffers.get(selected); if (!buffer) return;
-      const token = generation, s = ctx.createBufferSource(); source = s; s.buffer = buffer; s.connect(ctx.destination);
+      const token = generation, s = ctx.createBufferSource(); source = s; s.buffer = buffer; s.connect(voiceGain());
       s.onended = () => { if (token === generation) { source = null; duck(false); } };
       duck(true); s.start();
     } catch (_) { cancel(); }

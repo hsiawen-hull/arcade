@@ -1,6 +1,8 @@
 /* Harborview: Night Shift — original Web Audio arcade score. */
 (() => {
   'use strict';
+  // mix (operator 2026-12-04: "voice is too loud, music too low"): master 0.22 -> 0.6, duck to 50% not 25%
+  const MASTER = .6, DUCK = .5;
   let ctx, master, musicGain, noiseBuffer, enabled = false, current = null, timer = null, ducked = false, duckTimer = null;
   let bus = null, effects = null, step = 0, next = 0, score, variant = '';
   const hz = n => 440 * Math.pow(2, (n - 69) / 12);
@@ -68,11 +70,11 @@
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) return false;
     const audio = new Audio();
-    const output = audio.createGain(); output.gain.value = .22; output.connect(audio.destination);
+    const output = audio.createGain(); output.gain.value = MASTER; output.connect(audio.destination);
     const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * .5), audio.sampleRate);
     const data = buffer.getChannelData(0); let seed = 15485863;
     for (let i=0;i<data.length;i++) { seed=(Math.imul(seed,1664525)+1013904223)|0; data[i]=(seed>>>0)/2147483648-1; }
-    ctx=audio; master=output; musicGain=audio.createGain(); musicGain.gain.value=ducked ? .25 : 1; musicGain.connect(master); noiseBuffer=buffer; return true;
+    ctx=audio; master=output; musicGain=audio.createGain(); musicGain.gain.value=ducked ? DUCK : 1; musicGain.connect(master); noiseBuffer=buffer; return true;
   }
   function tone(target, time, frequency, duration, type, volume, endFrequency, attack) {
     const osc=ctx.createOscillator(), gain=ctx.createGain();
@@ -214,7 +216,7 @@
       enabled=!!on;
       if(!enabled) { stop();if(master&&ctx) {master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.01);}return; }
       if(!init()) return;
-      master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.22,ctx.currentTime,.02);
+      master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(MASTER,ctx.currentTime,.02);
       if(ctx.state==='suspended') { const p=ctx.resume();if(p&&p.catch)p.catch(()=>{}); }
     } catch (_) {}
   }
@@ -245,7 +247,7 @@
       if(musicGain&&ctx) {
         const gain=musicGain.gain, at=ctx.currentTime;
         gain.cancelScheduledValues(at); gain.setValueAtTime(gain.value,at);
-        gain.linearRampToValueAtTime(ducked ? .25 : 1,at+.12);
+        gain.linearRampToValueAtTime(ducked ? DUCK : 1,at+.12);
       }
       if(ducked) duckTimer=setTimeout(()=>duck(false),120000);
     } catch (_) { ducked=false; }
