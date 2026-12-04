@@ -160,5 +160,158 @@
     "duration": 0.732,
     "text": "WARNING!",
     "sha256": "9b5bfb4ba2221431421da9b0259a8d34e3051b545cca26cf70ee50a3acf13571"
+  },
+  "good_call_2": {
+    "file": "voice/good_call_2.mp3",
+    "duration": 0.978,
+    "text": "NICE READ!",
+    "sha256": "29378cf88e86d5801ec72b76fb816c05d7bbd19487c2f008cf4db641dd0d8abf"
+  },
+  "good_call_3": {
+    "file": "voice/good_call_3.mp3",
+    "duration": 0.99,
+    "text": "LOCKED DOWN!",
+    "sha256": "dfaa75bd6b04e2c0e2c02f34ec948de6e270da9ad93ab9f5a564e0c3d5c5287d"
+  },
+  "good_call_4": {
+    "file": "voice/good_call_4.mp3",
+    "duration": 1.122,
+    "text": "CLEAN DEFENCE!",
+    "sha256": "02864af899da3146d84e5f5157e4fd95e79f8a2c20e780a78f2f061a322ac055"
+  },
+  "good_call_5": {
+    "file": "voice/good_call_5.mp3",
+    "duration": 1.319,
+    "text": "SHUT IT DOWN!",
+    "sha256": "da0c482e81d873b2d7d9e099e9a6f2f5384dda9f7fe9bd034ad2d2b7da3f453b"
+  },
+  "good_call_6": {
+    "file": "voice/good_call_6.mp3",
+    "duration": 0.952,
+    "text": "SHARP MOVE!",
+    "sha256": "5714bcb32d7694aafe967edd7ef37c5ec47e57779a510e2862bc6bb51d2f7272"
+  },
+  "good_call_7": {
+    "file": "voice/good_call_7.mp3",
+    "duration": 0.829,
+    "text": "EXCELLENT!",
+    "sha256": "66d6c3043a797f6f6f377d9092e7af7d0b9b974257afd5dcf0404585b3575bc1"
+  },
+  "blocked_2": {
+    "file": "voice/blocked_2.mp3",
+    "duration": 1.036,
+    "text": "HELD THE LINE!",
+    "sha256": "9cf25e7c2c1515d76aff585cf049dbef8544989e5c5a1227432f0ac3f4dd0122"
+  },
+  "blocked_3": {
+    "file": "voice/blocked_3.mp3",
+    "duration": 0.797,
+    "text": "IT'LL DO!",
+    "sha256": "3cc3f715b039d5a9d9bf8456d3b1fe531bf412f03bf70a79d8429f42372b5aef"
+  },
+  "blocked_4": {
+    "file": "voice/blocked_4.mp3",
+    "duration": 1.032,
+    "text": "PARTIAL BLOCK!",
+    "sha256": "0caf7cd9af9a8dd097a4229169fb8d0349c27d9a6df539e2c8b7e11343feba3f"
+  },
+  "ouch_2": {
+    "file": "voice/ouch_2.mp3",
+    "duration": 0.862,
+    "text": "MISREAD!",
+    "sha256": "ceeac60ea73ec490515be0882680065184474b48103fa736d473b933a01a603d"
+  },
+  "ouch_3": {
+    "file": "voice/ouch_3.mp3",
+    "duration": 0.802,
+    "text": "THAT HURT!",
+    "sha256": "86aea0938d6cad133d8dacbfe040389bde3ab3279a734ed43cb065872eb40093"
+  },
+  "ouch_4": {
+    "file": "voice/ouch_4.mp3",
+    "duration": 0.923,
+    "text": "WRONG CALL!",
+    "sha256": "aadd7054dcd1d2d494326f9cbc66156ee5feec0817ad14372e45b5feb37b4025"
+  },
+  "breach_2": {
+    "file": "voice/breach_2.mp3",
+    "duration": 0.834,
+    "text": "THEY'RE IN!",
+    "sha256": "a7f7a024d4b3109e6d35d53d5878e4e735012d526ff8cd636af67bada7c7e8ca"
+  },
+  "breach_3": {
+    "file": "voice/breach_3.mp3",
+    "duration": 1.24,
+    "text": "DEFENCES DOWN!",
+    "sha256": "db42a3eb2ada6d90f16db7444a1c3f3e71294dda68fa9d11fd4637b2917a86ea"
+  },
+  "fight_2": {
+    "file": "voice/fight_2.mp3",
+    "duration": 0.79,
+    "text": "DEFEND!",
+    "sha256": "a3e91edf0c2a2b02a674f61c96cb7d0d7b29a5144628e0f8ea3ddab2bbfeb7cc"
+  },
+  "fight_3": {
+    "file": "voice/fight_3.mp3",
+    "duration": 0.62,
+    "text": "GO!",
+    "sha256": "cf0a72c851258581e99ad9e4137c2df35b6ef4b47f4129ebf61fe041263ab50f"
+  },
+  "predictable_2": {
+    "file": "voice/predictable_2.mp3",
+    "duration": 1.251,
+    "text": "PATTERN DETECTED.",
+    "sha256": "20e46d973fcdf0af14f14332f3587d13fd1d1d16377a76d215d2a1b8811e3c0f"
+  },
+  "predictable_3": {
+    "file": "voice/predictable_3.mp3",
+    "duration": 1.007,
+    "text": "I HAVE SEEN THIS.",
+    "sha256": "2a481b75e9e2dc2b8c8a6bbe55796b8377773281a5499052ca80a1ac8b0d3a19"
+  },
+  "predictable_4": {
+    "file": "voice/predictable_4.mp3",
+    "duration": 0.752,
+    "text": "ADAPTING.",
+    "sha256": "cb0ef3a3509d6a3a0c89d82589aa7d4327a5be4eb36ba7fb84a381565aded60f"
+  },
+  "groups": {
+    "good_call": [
+      "good_call",
+      "good_call_2",
+      "good_call_3",
+      "good_call_4",
+      "good_call_5",
+      "good_call_6",
+      "good_call_7"
+    ],
+    "blocked": [
+      "blocked",
+      "blocked_2",
+      "blocked_3",
+      "blocked_4"
+    ],
+    "ouch": [
+      "ouch",
+      "ouch_2",
+      "ouch_3",
+      "ouch_4"
+    ],
+    "breach": [
+      "breach",
+      "breach_2",
+      "breach_3"
+    ],
+    "fight": [
+      "fight",
+      "fight_2",
+      "fight_3"
+    ],
+    "predictable": [
+      "predictable",
+      "predictable_2",
+      "predictable_3",
+      "predictable_4"
+    ]
   }
 }

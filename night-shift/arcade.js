@@ -232,7 +232,7 @@
     beep(attacker === "boss" ? "boss" : "pick");
     const timers = [];
     callout(attacker === "boss" ? "final_stage" : ["stage_one", "stage_two", "stage_three", "stage_four"][S.stage]);
-    if (!reduced) { timers.push(setTimeout(() => callout(attacker === "boss" ? "sovereign" : attacker), 750)); timers.push(setTimeout(() => callout("fight"), 1550)); }
+    if (!reduced) { timers.push(setTimeout(() => callout(attacker === "boss" ? "sovereign" : attacker), 750)); timers.push(setTimeout(() => callout("fight"), 1400)); }
     let done = false;
     const go = () => { if (done) return; done = true; timers.forEach(clearTimeout); if (ANNOUNCER) ANNOUNCER.cancel(); document.removeEventListener("keydown", skip, true); scr.removeEventListener("click", go); cancelVoice(); then(); };
     const skip = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); go(); } };
