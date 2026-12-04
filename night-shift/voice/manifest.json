@@ -1,0 +1,164 @@
+{
+  "stage_one": {
+    "file": "voice/stage_one.mp3",
+    "duration": 1.007,
+    "text": "STAGE ONE",
+    "sha256": "1e05252c37b762eb09cc5b5a4cf2cf102d720956dc44c7b4bd96c2092bdd6d7f"
+  },
+  "stage_two": {
+    "file": "voice/stage_two.mp3",
+    "duration": 0.963,
+    "text": "STAGE TWO",
+    "sha256": "9c798b7137beae5fd3eac650e7544b7b36678386de25aa190b606c816ee23a01"
+  },
+  "stage_three": {
+    "file": "voice/stage_three.mp3",
+    "duration": 1.059,
+    "text": "STAGE THREE",
+    "sha256": "1d1b2402202113590b4ca5eeff220ff5fa2a598a32aecfa00f6cfbd32dd51818"
+  },
+  "stage_four": {
+    "file": "voice/stage_four.mp3",
+    "duration": 0.993,
+    "text": "STAGE FOUR",
+    "sha256": "711960f3c790cb41b06a9ee972fe46620db3bd6a36976abf7d304972c8162a41"
+  },
+  "final_stage": {
+    "file": "voice/final_stage.mp3",
+    "duration": 1.055,
+    "text": "FINAL STAGE",
+    "sha256": "90ff5e0b94ceab5522e601b349e5f3354d0e6d750daa050834e80ba6b4eae848"
+  },
+  "phisher": {
+    "file": "voice/phisher.mp3",
+    "duration": 0.807,
+    "text": "THE PHISHER",
+    "sha256": "7f9f326ac67fe1c6c963a38f0c733b565adb3f09dafe412f3049760ca8f3ebbf"
+  },
+  "guesser": {
+    "file": "voice/guesser.mp3",
+    "duration": 0.807,
+    "text": "THE GUESSER",
+    "sha256": "38b045abcd9b4029422aba400b086c4e79ffba6e30c86655854f69fe308f33a5"
+  },
+  "thief": {
+    "file": "voice/thief.mp3",
+    "duration": 0.713,
+    "text": "THE THIEF",
+    "sha256": "e5918612731bf3cf6c0f1313f1e7f90b80d1ab072b8b1f2b9c564b6aa7772efa"
+  },
+  "intruder": {
+    "file": "voice/intruder.mp3",
+    "duration": 0.907,
+    "text": "THE INTRUDER",
+    "sha256": "fc99cc8be66af0c2a428493a3e4777e52bff9f57d00ad9d9c90b918b640988d1"
+  },
+  "sovereign": {
+    "file": "voice/sovereign.mp3",
+    "duration": 1.057,
+    "text": "NULL SOVEREIGN",
+    "sha256": "eaf5c0a14b9dd88b1c899914ae807df2983650897783882f4e385b8e11c465aa"
+  },
+  "fight": {
+    "file": "voice/fight.mp3",
+    "duration": 0.653,
+    "text": "FIGHT!",
+    "sha256": "05192ebccb61ace32718588cdb768b51d7302692a6cf092e54d799e4adab8666"
+  },
+  "good_call": {
+    "file": "voice/good_call.mp3",
+    "duration": 0.857,
+    "text": "GOOD CALL!",
+    "sha256": "5a80d74633bafa4d24bd77faf9f7c70021e414955a1f10f870cc23e6a42cb77f"
+  },
+  "blocked": {
+    "file": "voice/blocked.mp3",
+    "duration": 0.742,
+    "text": "BLOCKED!",
+    "sha256": "178f2bdb9f80b6b2bda82f5c4f25ef5c3611d052583d9992b93ba5d7d2bb2f84"
+  },
+  "ouch": {
+    "file": "voice/ouch.mp3",
+    "duration": 0.649,
+    "text": "OUCH!",
+    "sha256": "897ce5850f81e2f7c39f2145cd164712df48ab3c87304be9bf26cec5032e52eb"
+  },
+  "breach": {
+    "file": "voice/breach.mp3",
+    "duration": 0.723,
+    "text": "BREACH!",
+    "sha256": "928ef99c01e31c3524ab00472b84de2d2aee1020b5525b1ed51cef3d4f889795"
+  },
+  "predictable": {
+    "file": "voice/predictable.mp3",
+    "duration": 0.816,
+    "text": "PREDICTABLE.",
+    "sha256": "fde30c83f3cc6052d79e23acefe209cd9f872086b40f8ab75f282bbefa62d61b"
+  },
+  "system_down": {
+    "file": "voice/system_down.mp3",
+    "duration": 1.07,
+    "text": "SYSTEM DOWN",
+    "sha256": "c486013d771f6478cce41b0318fe952456585b0d45f8089c53bd8fabb22bb3fb"
+  },
+  "phase_scan": {
+    "file": "voice/phase_scan.mp3",
+    "duration": 1.324,
+    "text": "PHASE ONE: SCAN",
+    "sha256": "3fa98aafd5078f74288847951c0b51f592d0e89a5868e685acf28e98a3e9bbdc"
+  },
+  "phase_breach": {
+    "file": "voice/phase_breach.mp3",
+    "duration": 1.4,
+    "text": "PHASE TWO: BREACH",
+    "sha256": "65ff6cf4f526dfaa99df32b477c37b88cdc945565d20a03c6b117d7572fa1e2a"
+  },
+  "phase_hold": {
+    "file": "voice/phase_hold.mp3",
+    "duration": 1.395,
+    "text": "PHASE THREE: HOLD",
+    "sha256": "4bf89a41b003c27c0b34ee878aebd4a06a6292a0ff54b4d5678c774f594274bc"
+  },
+  "shift_survived": {
+    "file": "voice/shift_survived.mp3",
+    "duration": 1.138,
+    "text": "SHIFT SURVIVED!",
+    "sha256": "4d0a951d252b02f006bbec7c299e8a0f72c861ef0ee667e71a245df2d65dcae1"
+  },
+  "relieved": {
+    "file": "voice/relieved.mp3",
+    "duration": 1.213,
+    "text": "RELIEVED OF DUTY",
+    "sha256": "48674d695abbe64aba0c6cf79bdf24fdabd3c20ec556a02e00329dd004a09a17"
+  },
+  "network_falls": {
+    "file": "voice/network_falls.mp3",
+    "duration": 1.184,
+    "text": "THE NETWORK FALLS",
+    "sha256": "8e9da19fecf3d7b51d7a10fa54e33088c70ffca99fe50eeb807c952642845d86"
+  },
+  "escaped": {
+    "file": "voice/escaped.mp3",
+    "duration": 0.964,
+    "text": "IT GOT AWAY",
+    "sha256": "50d3d0fa73b09f1da2a14e292b236f74fffba3cbad17a83242fb923de7ceb643"
+  },
+  "game_over": {
+    "file": "voice/game_over.mp3",
+    "duration": 0.897,
+    "text": "GAME OVER",
+    "sha256": "2d5b1d5eae992623084ed7c469e8c52832a73c59b257e243d30f602a754e3186"
+  },
+  "press_start": {
+    "file": "voice/press_start.mp3",
+    "duration": 0.863,
+    "text": "PRESS START",
+    "sha256": "967150896b539b065d0209bc97918f2c632a82a711fc43b31403bdeae109aab5"
+  },
+  "warning": {
+    "file": "voice/warning.mp3",
+    "duration": 0.732,
+    "text": "WARNING!",
+    "sha256": "9b5bfb4ba2221431421da9b0259a8d34e3051b545cca26cf70ee50a3acf13571"
+  }
+}

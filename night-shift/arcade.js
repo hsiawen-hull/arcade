@@ -51,43 +51,55 @@
 
   // phones get short HUD audio labels (♪ ON / 🗣 ON) so both buttons fit
   const PHONE = window.matchMedia ? window.matchMedia("(max-width:650px)") : { matches: false };
-  // Narration is independent of music and never starts before a gesture.
   const NARRATION = window.NightShiftNarration;
-  let voiceOn = store.get("voice", false) === true;
+  const ANNOUNCER = window.NightShiftAnnouncer;
+  let voiceOn = store.get("readaloud", false) === true;
+  let announcerOn = store.get("announcer", true) !== false;
+  const callout = id => { try { if (ANNOUNCER) ANNOUNCER.say(id); } catch (_) {} };
   const narrate = text => { try { if (NARRATION) NARRATION.speak(text); } catch (_) {} };
   const cancelVoice = () => { try { if (NARRATION) NARRATION.cancel(); } catch (_) {} };
   function voiceUI() {
-    const available = !!(NARRATION && NARRATION.available());
     for (const b of document.querySelectorAll(".hud-voice, .voice-toggle")) {
-      b.disabled = !available;
-      b.title = available ? "Toggle local narration (V)" : "Narration unavailable: no local English voice found";
-      b.setAttribute("aria-pressed", String(voiceOn && available));
-      b.classList.toggle("on", voiceOn && available);
+      b.title = "Toggle announcer (V)"; b.setAttribute("aria-pressed", String(announcerOn));
+      b.classList.toggle("on", announcerOn);
       const label = b.querySelector(".label");
-      const short = PHONE.matches && b.classList.contains("hud-voice") && !b.classList.contains("ending-voice");
-      (label || b).textContent = (short ? "🗣 " : "VOICE ") + (available ? (voiceOn ? "ON" : "OFF") : "N/A");
+      (label || b).textContent = (PHONE.matches && b.classList.contains("hud-voice") ? "🗣 " : "ANNOUNCER ") + (announcerOn ? "ON" : "OFF");
     }
-    const r = $(".voice-replay"); if (r) r.hidden = !(voiceOn && available);  // only offer replay when narration is on
+    const read = document.querySelector(".read-toggle .label"); if (read) read.textContent = "READ ALOUD: " + (voiceOn ? (NARRATION && NARRATION.available() ? "ON" : "NO VOICE") : "OFF");
+    const r = $(".voice-replay"); if (r) r.hidden = !(voiceOn && NARRATION && NARRATION.available());
+    document.querySelector(".ending-voice-controls").hidden = !voiceOn;
   }
   function toggleVoice() {
-    if (!NARRATION) return;
-    NARRATION.activate();
-    if (!NARRATION.available()) { voiceUI(); return; }
-    voiceOn = !voiceOn; store.set("voice", voiceOn); NARRATION.enable(voiceOn);
-    if (voiceOn) NARRATION.replay();
+    announcerOn = !announcerOn; store.set("announcer", announcerOn);
+    if (ANNOUNCER) { ANNOUNCER.enable(soundOn && announcerOn); if (soundOn && announcerOn) ANNOUNCER.preload(); }
     voiceUI();
   }
+  function toggleRead() {
+    voiceOn = !voiceOn; store.set("readaloud", voiceOn);
+    if (NARRATION) { NARRATION.activate(); NARRATION.enable(voiceOn); }
+    voiceUI();
+  }
+  if (ANNOUNCER) ANNOUNCER.enable(soundOn && announcerOn);
+  let titlePrompted = false;
+  const unlockVoice = () => {
+    if (NARRATION) NARRATION.activate();
+    if (ANNOUNCER && soundOn && announcerOn) {
+      const prompt = !titlePrompted && !$("#title-screen").hidden;
+      if (prompt) titlePrompted = true;
+      ANNOUNCER.preload().then(() => { if (prompt && !$("#title-screen").hidden) callout("press_start"); });
+    }
+  };
+  document.addEventListener("pointerdown", unlockVoice, true);
+  document.addEventListener("keydown", unlockVoice, true);
   if (NARRATION) {
     NARRATION.enable(voiceOn);
-    document.addEventListener("pointerdown", () => NARRATION.activate(), true);
-    document.addEventListener("keydown", () => NARRATION.activate(), true);
     window.addEventListener("nightshiftvoices", voiceUI);
     document.addEventListener("visibilitychange", () => { if (document.hidden) cancelVoice(); });
   }
   document.querySelectorAll(".hud-voice").forEach(b => b.addEventListener("click", toggleVoice));
   $(".voice-replay").addEventListener("click", () => { if (NARRATION) NARRATION.replay(); });
   voiceUI();
-  try { PHONE.addEventListener("change", () => { voiceUI(); hudSound(); }); } catch (_) { /* old browsers */ }
+  try { PHONE.addEventListener("change", () => { voiceUI(); hudSound(); }); } catch (_) {}
 
   // ------------------------------------------------------------------ effects
   function flash(cls, ms) { if (reduced) return; body.classList.add(cls); setTimeout(() => body.classList.remove(cls), ms || 450); }
@@ -147,6 +159,7 @@
   function toggleSound() {
     cancelVoice();
     soundOn = !soundOn; store.set("sound", soundOn);
+    if (ANNOUNCER) { ANNOUNCER.enable(soundOn && announcerOn); if (soundOn && announcerOn) ANNOUNCER.preload(); }
     try { if (MUSIC()) MUSIC().enable(soundOn); } catch (e) { /* ignore */ }
     if (soundOn) music(currentTrack); beep("pick");
     const b = buttons.find(x => x.dataset.key === "S"); if (b) b.querySelector(".label").textContent = "SOUND: " + (soundOn ? "ON" : "OFF");
@@ -217,8 +230,11 @@
     scr.querySelector(".vs-stage").textContent = stageTitle;
     only("vs-screen"); narrate(stageTitle + ". Versus " + name); scr.classList.remove("go"); void scr.offsetWidth; scr.classList.add("go");
     beep(attacker === "boss" ? "boss" : "pick");
+    const timers = [];
+    callout(attacker === "boss" ? "final_stage" : ["stage_one", "stage_two", "stage_three", "stage_four"][S.stage]);
+    if (!reduced) { timers.push(setTimeout(() => callout(attacker === "boss" ? "sovereign" : attacker), 750)); timers.push(setTimeout(() => callout("fight"), 1550)); }
     let done = false;
-    const go = () => { if (done) return; done = true; document.removeEventListener("keydown", skip, true); scr.removeEventListener("click", go); cancelVoice(); then(); };
+    const go = () => { if (done) return; done = true; timers.forEach(clearTimeout); if (ANNOUNCER) ANNOUNCER.cancel(); document.removeEventListener("keydown", skip, true); scr.removeEventListener("click", go); cancelVoice(); then(); };
     const skip = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); go(); } };
     document.addEventListener("keydown", skip, true); scr.addEventListener("click", go);
     setTimeout(go, reduced ? 600 : 2200);
@@ -247,6 +263,7 @@
   const block = () => S.inBoss ? phase() : stage();
 
   function title() {
+    callout("press_start");
     if (NARRATION) NARRATION.clear();
     body.classList.remove("glitch"); setTrack("title");
     only("title-screen");
@@ -255,6 +272,7 @@
       { key: "2", label: "HOW TO PLAY", act: howto },
       { key: "S", label: "SOUND: " + (soundOn ? "ON" : "OFF"), small: true, act: toggleSound },
       { key: "V", label: "VOICE OFF", small: true, cls: "voice-toggle", act: toggleVoice },
+      { key: "4", label: "READ ALOUD: OFF", small: true, cls: "read-toggle", act: toggleRead },
       { key: "3", label: "ARCADE MENU", small: true, act: () => { location.href = ARCADE_MENU; } },
     ]);
   }
@@ -315,6 +333,7 @@
   }
   function beginPhase() {
     const ph = phase(); hud();
+    callout(["phase_scan", "phase_breach", "phase_hold"][S.phase]);
     lines("SYSTEM", ph.intro || [ph.name], () => playTurn(ph.turns[0].id), "FIGHT");
   }
 
@@ -343,7 +362,7 @@
   function breach(then) {
     const before = snap();
     S.shields = clamp(S.shields - 25, 0, 100); S.threat = 60; S.breaches += 1; hud(); meterFx(before);
-    animate("anim-breach", "BREACH!", 1300);
+    callout("breach"); animate("anim-breach", "BREACH!", 1300);
     beep("breach"); flash("shake", 500); flash("flash-bad", 500);
     showOutcome({ cls: "bad", title: "BREACH!", text: "The attack got through. Shields take a hit.", why: "When the threat bar fills up, the attacker breaks in. Bring it down with good calls.",
       cont: then });
@@ -367,6 +386,7 @@
     const q = c.quality === "best" ? "good" : c.quality === "ok" ? "ok" : "bad";
     animate(q === "good" ? "anim-counter" : q === "ok" ? "anim-block" : "anim-hit",
       taunt ? "PREDICTABLE" : q === "good" ? "GOOD CALL!" : q === "ok" ? "BLOCKED" : "OUCH!");
+    callout(taunt ? "predictable" : q === "good" ? "good_call" : q === "ok" ? "blocked" : "ouch");
     beep(q); flash(q === "bad" ? "flash-bad" : "flash-good"); if (q === "bad") flash("shake", 400);
     const next = () => {
       if (S.threat >= 100) return breach(() => afterChecks(t, c));
@@ -402,6 +422,7 @@
     }, "NEXT STAGE");
   }
   function bossDown() {
+    callout("system_down");
     body.classList.remove("glitch"); attackFx(false); beep("win");
     animate("anim-ko", "SYSTEM DOWN", 2000);
     lines(STORY.boss.name, STORY.boss.defeat || [], () => ending("win"), "DAWN");
@@ -424,6 +445,7 @@
   }
 
   function ending(kind) {
+    callout({win:"shift_survived", lose_trust:"relieved", escaped:"escaped", lose_shields:"network_falls"}[kind]);
     only("ending-screen"); setTrack(kind === "win" ? "win" : "lose");
     const scr = $("#ending-screen");
     scr.className = "overlay " + (kind === "win" ? "win" : "lose");
